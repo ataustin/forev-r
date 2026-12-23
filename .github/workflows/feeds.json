@@ -1,0 +1,9 @@
+{
+    "updated_at": "2026-12-23T00:00:00Z",
+    "core": ["xgboost", "arrow", "duckdb", "tidymodels", "dplyr", "tidyr", "recipes", "data.table", "targets"],
+    "posit": [],
+    "tidyverse": [],
+    "cran": [],
+    "rweekly": [],
+    "bluesky": []
+  }
