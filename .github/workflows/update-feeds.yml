@@ -27,7 +27,7 @@ jobs:
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
-        run: Rscript scripts/update_feeds.R
+        run: Rscript scripts/update-feeds.R
 
       - name: Commit and push updated feeds.json
         run: |
