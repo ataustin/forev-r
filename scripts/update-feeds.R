@@ -73,7 +73,7 @@ fetch_rweekly_rss <- function(n = 5) {
 }
 
 # 4. Bluesky #rstats search (requires BSKY_HANDLE & BSKY_APP_PASSWORD secrets)
-fetch_bluesky_rstats <- function(n = 15) {
+fetch_bluesky_rstats <- function(n = 10) {
   handle <- Sys.getenv("BSKY_HANDLE", "")
   app_pw <- Sys.getenv("BSKY_APP_PASSWORD", "")
   if (!nzchar(handle) || !nzchar(app_pw)) {
@@ -81,7 +81,6 @@ fetch_bluesky_rstats <- function(n = 15) {
     return(list())
   }
 
-  # Create authenticated session
   sess <- tryCatch({
     request("https://bsky.social/xrpc/com.atproto.server.createSession") |>
       req_body_json(list(identifier = handle, password = app_pw)) |>
@@ -94,21 +93,54 @@ fetch_bluesky_rstats <- function(n = 15) {
   })
   if (is.null(sess) || is.null(sess$accessJwt)) return(list())
 
-  # Search #rstats posts
-  res <- safe_get_json(
-    paste0("https://bsky.social/xrpc/app.bsky.feed.searchPosts?q=%23rstats&limit=", n),
-    headers = list(Authorization = paste("Bearer", sess$accessJwt))
+  queries <- c(
+    "#rstats domain:github.com",
+    "#rstats domain:r-universe.dev",
+    "#rstats domain:cran.r-project.org"
   )
-  if (is.null(res) || is.null(res$posts)) return(list())
 
-  lapply(res$posts, function(p) {
-    txt <- gsub("\n", " ", p$record$text %||% "")
-    list(
-      author = p$author$handle %||% "unknown",
-      text = substr(txt, 1, 180),
-      source = "bluesky"
+  extract_url <- function(p) {
+    # Check link preview card first
+    if (!is.null(p$embed$external$uri)) return(p$embed$external$uri)
+    # Fallback to inline link facets
+    for (f in (p$record$facets %||% list())) {
+      for (feat in (f$features %||% list())) {
+        if (!is.null(feat$uri)) return(feat$uri)
+      }
+    }
+    NULL
+  }
+
+  results <- list()
+  for (q in queries) {
+    url <- paste0(
+      "https://bsky.social/xrpc/app.bsky.feed.searchPosts?q=",
+      utils::URLencode(q, reserved = TRUE),
+      "&limit=", n
     )
-  })
+    res <- safe_get_json(url, headers = list(Authorization = paste("Bearer", sess$accessJwt)))
+    if (is.null(res) || is.null(res$posts)) next
+
+    for (p in res$posts) {
+      link <- extract_url(p)
+      if (is.null(link)) next
+      repo <- NA_character_
+      if (grepl("github\\.com/[^/]+/[^/]+", link)) {
+        m <- regmatches(link, regexpr("(?<=github\\.com/)[^/]+/[^/?#]+", link, perl = TRUE))
+        if (length(m) > 0) repo <- m
+      }
+      txt <- gsub("\n", " ", p$record$text %||% "")
+      results[[length(results) + 1]] <- list(
+        author = p$author$handle %||% "unknown",
+        text = substr(txt, 1, 180),
+        url = link,
+        github_repo = if (is.na(repo)) NULL else repo,
+        source = "bluesky"
+      )
+    }
+  }
+
+  results
 }
 
 feeds <- list(

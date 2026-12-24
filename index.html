@@ -1,0 +1,1016 @@
+<!--
+  ==============================================================================
+  Attribution: Created by Gemini Helium
+  Project: rstats-screensaver
+  Description: Soothing, indefinitely running Linux R data science workstation
+               screensaver powered by daily feeds.json updates.
+  Security: All terminal lines and fetched JSON values are rendered strictly via
+            DOM textContent / createTextNode (never innerHTML) to eliminate XSS.
+  ==============================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rstats-screensaver — Linux R Data Science Workstation</title>
+    <!-- Load JetBrains Mono for crisp terminal typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Theme Variables */
+        :root, [data-theme="ubuntu"] {
+            --bg-color: #0c0e10;
+            --text-color: #c8d3dc;
+            --prompt-user: #87d787;
+            --prompt-path: #68b0e8;
+            --ok-color: #7ee787;
+            --warn-color: #e5c07b;
+            --err-color: #e06c75;
+            --info-color: #56b6c2;
+            --muted-color: #636d83;
+            --accent-color: #c678dd;
+            --cursor-color: #c8d3dc;
+            --glow: 0 0 6px rgba(135, 215, 135, 0.12);
+            --hud-bg: rgba(18, 22, 26, 0.88);
+            --hud-border: rgba(200, 211, 220, 0.18);
+        }
+
+        [data-theme="phosphor"] {
+            --bg-color: #050a06;
+            --text-color: #33d158;
+            --prompt-user: #70ff8d;
+            --prompt-path: #239e40;
+            --ok-color: #70ff8d;
+            --warn-color: #b5e61d;
+            --err-color: #ff6b6b;
+            --info-color: #42f59e;
+            --muted-color: #196b2c;
+            --accent-color: #54e877;
+            --cursor-color: #33d158;
+            --glow: 0 0 8px rgba(51, 209, 88, 0.25);
+            --hud-bg: rgba(8, 18, 10, 0.90);
+            --hud-border: rgba(51, 209, 88, 0.25);
+        }
+
+        [data-theme="amber"] {
+            --bg-color: #0d0802;
+            --text-color: #f0a830;
+            --prompt-user: #ffd27a;
+            --prompt-path: #c47d14;
+            --ok-color: #ffd27a;
+            --warn-color: #ff8c00;
+            --err-color: #ff5533;
+            --info-color: #e6b85c;
+            --muted-color: #7a4e0b;
+            --accent-color: #ffb84d;
+            --cursor-color: #f0a830;
+            --glow: 0 0 8px rgba(240, 168, 48, 0.22);
+            --hud-bg: rgba(20, 13, 4, 0.90);
+            --hud-border: rgba(240, 168, 48, 0.25);
+        }
+
+        [data-theme="nord"] {
+            --bg-color: #1e222a;
+            --text-color: #d8dee9;
+            --prompt-user: #a3be8c;
+            --prompt-path: #81a1c1;
+            --ok-color: #a3be8c;
+            --warn-color: #ebcb8b;
+            --err-color: #bf616a;
+            --info-color: #88c0d0;
+            --muted-color: #616e88;
+            --accent-color: #b48ead;
+            --cursor-color: #d8dee9;
+            --glow: 0 0 5px rgba(136, 192, 208, 0.12);
+            --hud-bg: rgba(46, 52, 64, 0.90);
+            --hud-border: rgba(216, 222, 233, 0.18);
+        }
+
+        /* Reset & Fluid Layout */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 13.5px;
+            line-height: 1.45;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle CRT scanline overlay */
+        body::after {
+            content: "";
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.12) 50%
+            );
+            background-size: 100% 3px;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0.42;
+        }
+
+        /* Terminal Viewport */
+        #terminal-viewport {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 16px 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-shadow: var(--glow);
+        }
+
+        #terminal-output {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .line {
+            min-height: 1.45em;
+            line-height: 1.45;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Safe Token Color Classes */
+        .c-user { color: var(--prompt-user); font-weight: 600; }
+        .c-path { color: var(--prompt-path); font-weight: 600; }
+        .c-ok { color: var(--ok-color); font-weight: 600; }
+        .c-warn { color: var(--warn-color); }
+        .c-err { color: var(--err-color); }
+        .c-info { color: var(--info-color); }
+        .c-muted { color: var(--muted-color); }
+        .c-accent { color: var(--accent-color); }
+        .bold { font-weight: 700; }
+
+        /* Blinking Block Cursor */
+        .cursor {
+            display: inline-block;
+            width: 0.58em;
+            height: 1.15em;
+            background-color: var(--cursor-color);
+            vertical-align: -0.18em;
+            margin-left: 2px;
+            animation: blink 1.05s step-end infinite;
+            box-shadow: var(--glow);
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Floating Auto-Hiding HUD */
+        #hud {
+            position: fixed;
+            top: 14px;
+            right: 18px;
+            z-index: 20;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--hud-bg);
+            border: 1px solid var(--hud-border);
+            border-radius: 10px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+            opacity: 0;
+            transform: translateY(-6px);
+            pointer-events: none;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+
+        #hud.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .hud-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .hud-divider {
+            width: 1px;
+            height: 18px;
+            background: var(--hud-border);
+            margin: 0 2px;
+        }
+
+        .hud-label {
+            font-size: 11px;
+            color: var(--muted-color);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-right: 2px;
+        }
+
+        .feed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--hud-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--muted-color);
+        }
+
+        .feed-badge.live {
+            color: var(--ok-color);
+            border-color: rgba(126, 231, 135, 0.35);
+        }
+
+        .feed-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--muted-color);
+        }
+
+        .feed-badge.live .dot {
+            background: var(--ok-color);
+            box-shadow: 0 0 6px var(--ok-color);
+        }
+
+        #hud button, #hud select {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-color);
+            border: 1px solid var(--hud-border);
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-family: inherit;
+            font-size: 11.5px;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        #hud button:hover, #hud select:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--text-color);
+        }
+
+        #hud button.active {
+            background: var(--prompt-user);
+            color: #0c0e10;
+            border-color: var(--prompt-user);
+            font-weight: 600;
+        }
+
+        #hud select option {
+            background: #14181d;
+            color: #d8dee9;
+        }
+
+        /* Responsive Mobile & Small Screen Adjustments */
+        @media (max-width: 720px) {
+            html, body { font-size: 11.5px; }
+            #terminal-viewport { padding: 10px 12px; }
+            #hud {
+                top: 8px;
+                left: 8px;
+                right: 8px;
+                justify-content: center;
+                padding: 7px 9px;
+                gap: 6px;
+            }
+            .hud-divider { display: none; }
+        }
+    </style>
+</head>
+<body data-theme="ubuntu">
+    <!-- Floating Auto-Hiding HUD -->
+    <div id="hud" role="toolbar" aria-label="Screensaver Controls">
+        <div class="hud-group">
+            <span id="feed-badge" class="feed-badge" title="Feed data source status">
+                <span class="dot"></span>
+                <span id="feed-badge-text">Fallback</span>
+            </span>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-group">
+            <span class="hud-label">Theme</span>
+            <select id="theme-select" title="Color Theme">
+                <option value="ubuntu">Ubuntu Dark</option>
+                <option value="phosphor">Phosphor Green</option>
+                <option value="amber">Amber CRT</option>
+                <option value="nord">Nord</option>
+            </select>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-group">
+            <span class="hud-label">Speed</span>
+            <button data-speed="2.0" title="Slow / Zen pace">Zen</button>
+            <button data-speed="1" class="active" title="Normal pace">Normal</button>
+            <button data-speed="0.45" title="Brisk pace">Brisk</button>
+        </div>
+        <div class="hud-divider"></div>
+        <div class="hud-group">
+            <button id="btn-pause" title="Pause or Resume (Spacebar)">Pause</button>
+            <button id="btn-clear" title="Clear terminal">Clear</button>
+            <button id="btn-fullscreen" title="Toggle Fullscreen">Fullscreen</button>
+        </div>
+    </div>
+
+    <!-- Main Full-Viewport Terminal -->
+    <main id="terminal-viewport">
+        <div id="terminal-output" aria-live="off"></div>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =================================================================
+            // DOM References
+            // =================================================================
+            const output = document.getElementById('terminal-output');
+            const hud = document.getElementById('hud');
+            const themeSelect = document.getElementById('theme-select');
+            const btnPause = document.getElementById('btn-pause');
+            const btnClear = document.getElementById('btn-clear');
+            const btnFullscreen = document.getElementById('btn-fullscreen');
+            const speedButtons = document.querySelectorAll('#hud button[data-speed]');
+            const feedBadge = document.getElementById('feed-badge');
+            const feedBadgeText = document.getElementById('feed-badge-text');
+
+            // =================================================================
+            // State & Configuration
+            // =================================================================
+            let speedMultiplier = 1;
+            let isPaused = false;
+            let maxLines = 45;
+            let activeCursorEl = null;
+            let hudTimeout = null;
+            let usingLiveFeeds = false;
+
+            // Default fallback feeds matching exact feeds.json schema
+            const FALLBACK_FEEDS = {
+                updated_at: 'built-in',
+                core: [
+                    'xgboost', 'arrow', 'duckdb', 'tidymodels',
+                    'dplyr', 'tidyr', 'recipes', 'data.table', 'targets'
+                ],
+                posit: [
+                    { name: 'ellmer', org: 'posit-dev', description: 'Chat with large language models from R', exports: ['chat_openai', 'chat_anthropic', 'chat_gemini', 'content_image_file'], source: 'github:posit-dev' },
+                    { name: 'positron', org: 'posit-dev', description: 'Next-generation data science IDE', exports: [], source: 'github:posit-dev' },
+                    { name: 'btw', org: 'posit-dev', description: 'Describe R objects and sessions for LLMs', exports: ['btw', 'btw_app', 'btw_tool_env_describe_data_frame'], source: 'github:posit-dev' },
+                    { name: 'mirai', org: 'posit-dev', description: 'Minimalist Async Evaluation Framework for R', exports: ['mirai', 'daemons', 'collect_mirai', 'status'], source: 'github:posit-dev' }
+                ],
+                tidyverse: [
+                    { name: 'dplyr', org: 'tidyverse', description: 'A Grammar of Data Manipulation', exports: ['mutate', 'summarise', 'left_join', 'reframe', 'across'], source: 'github:tidyverse' },
+                    { name: 'tidyr', org: 'tidyverse', description: 'Tidy Messy Data', exports: ['pivot_longer', 'pivot_wider', 'unnest_wider', 'separate_wider_delim'], source: 'github:tidyverse' },
+                    { name: 'purrr', org: 'tidyverse', description: 'Functional Programming Tools', exports: ['map', 'map_dfr', 'in_parallel', 'pmap'], source: 'github:tidyverse' },
+                    { name: 'ggplot2', org: 'tidyverse', description: 'Create Elegant Data Visualisations Using the Grammar of Graphics', exports: ['ggplot', 'geom_point', 'theme_minimal', 'facet_wrap'], source: 'github:tidyverse' }
+                ],
+                cran: [
+                    { name: 'duckplyr', version: '1.1.0', title: 'A DuckDB-Backed Version of dplyr', source: 'cran' },
+                    { name: 'tidypredict', version: '0.5.0', title: 'Run Predictions Inside the Database', source: 'cran' },
+                    { name: 'polars', version: '0.22.0', title: 'R Interface to Polars DataFrame Library', source: 'cran' },
+                    { name: 'butcher', version: '0.3.4', title: 'Model Butcher for Reducing Object Size', source: 'cran' },
+                    { name: 'vetiver', version: '0.2.5', title: 'Version, Share, Deploy, and Monitor Models', source: 'cran' }
+                ],
+                rweekly: [
+                    { title: 'R Weekly Highlights 2026-W50: Faster Arrow Parquet Pipelines', pub_date: 'Mon, 14 Dec 2026', source: 'rweekly' },
+                    { title: 'R Weekly Highlights 2026-W49: Out-of-Memory Joins with DuckDB', pub_date: 'Mon, 07 Dec 2026', source: 'rweekly' }
+                ],
+                bluesky: [
+                    { author: 'rstats.bsky.social', text: '', url: 'https://github.com/tidyverse/dplyr', github_repo: 'tidyverse/dplyr', source: 'bluesky' },
+                    { author: 'tidymodels.bsky.social', text: '', url: 'https://github.com/tidymodels/recipes', github_repo: 'tidymodels/recipes', source: 'bluesky' }
+                ]
+            };
+
+            let feeds = structuredClone(FALLBACK_FEEDS);
+
+            // =================================================================
+            // Safe Helpers (Zero innerHTML with dynamic data)
+            // =================================================================
+            const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+            const randFloat = (min, max, dec = 2) => (Math.random() * (max - min) + min).toFixed(dec);
+            const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+            const hex = (len = 12) => Array.from({ length: len }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+
+            // Helper to build a token array item: [text, className]
+            const t = (text, cls = '') => ({ text: String(text ?? ''), cls });
+
+            // Render a list of safe text tokens into an element using textContent only
+            function fillTokens(el, tokens) {
+                el.textContent = '';
+                const frag = document.createDocumentFragment();
+                for (const tok of tokens) {
+                    if (typeof tok === 'string') {
+                        frag.appendChild(document.createTextNode(tok));
+                    } else if (tok && tok.cls) {
+                        const span = document.createElement('span');
+                        span.className = tok.cls;
+                        span.textContent = tok.text;
+                        frag.appendChild(span);
+                    } else if (tok) {
+                        frag.appendChild(document.createTextNode(tok.text));
+                    }
+                }
+                el.appendChild(frag);
+            }
+
+            // Progress bar helper
+            function renderBar(pct, width = 22, filledChar = '█', emptyChar = '░') {
+                const clamped = Math.max(0, Math.min(100, pct));
+                const filled = Math.round((clamped / 100) * width);
+                return filledChar.repeat(filled) + emptyChar.repeat(width - filled);
+            }
+
+            // Clean text to single safe line (strip control chars/newlines)
+            function cleanText(val, maxLen = 140) {
+                return String(val ?? '')
+                    .replace(/[\r\n\t]+/g, ' ')
+                    .replace(/[^\x20-\x7E\u00A0-\u024F]/g, '')
+                    .trim()
+                    .slice(0, maxLen);
+            }
+
+            // =================================================================
+            // Zero-Leak DOM Pruning & Viewport Management
+            // =================================================================
+            function updateMaxLines() {
+                const style = window.getComputedStyle(output);
+                const lineHeight = parseFloat(style.lineHeight) || 20;
+                maxLines = Math.ceil(window.innerHeight / lineHeight) + 4;
+                pruneLines();
+            }
+
+            function pruneLines() {
+                while (output.children.length > maxLines) {
+                    output.removeChild(output.firstChild);
+                }
+            }
+
+            window.addEventListener('resize', updateMaxLines);
+            updateMaxLines();
+
+            // Pause-aware sleep
+            async function sleep(ms) {
+                const target = ms * speedMultiplier;
+                let elapsed = 0;
+                const step = 45;
+                while (elapsed < target) {
+                    if (!isPaused) elapsed += step;
+                    await new Promise((r) => setTimeout(r, step));
+                }
+            }
+
+            // Cursor & Line Helpers
+            function attachCursor(el) {
+                if (!activeCursorEl) {
+                    activeCursorEl = document.createElement('span');
+                    activeCursorEl.className = 'cursor';
+                }
+                el.appendChild(activeCursorEl);
+            }
+
+            function addLine(tokens = [], showCursor = true) {
+                const line = document.createElement('div');
+                line.className = 'line';
+                if (typeof tokens === 'string') {
+                    line.textContent = tokens;
+                } else {
+                    fillTokens(line, tokens);
+                }
+                output.appendChild(line);
+                if (showCursor) attachCursor(line);
+                pruneLines();
+                return line;
+            }
+
+            function updateLine(el, tokens, showCursor = true) {
+                if (!el || !el.parentNode) return;
+                if (typeof tokens === 'string') {
+                    el.textContent = tokens;
+                } else {
+                    fillTokens(el, tokens);
+                }
+                if (showCursor) attachCursor(el);
+            }
+
+            function makePromptTokens(path = '~/rstats-work') {
+                return [
+                    t('rstats@workstation', 'c-user'),
+                    ':',
+                    t(path, 'c-path'),
+                    '$ '
+                ];
+            }
+
+            // Human-like typing animation
+            async function typeCommand(path, cmdText) {
+                const promptTokens = makePromptTokens(path);
+                const line = addLine([...promptTokens], true);
+                let current = '';
+                for (let i = 0; i < cmdText.length; i++) {
+                    current += cmdText[i];
+                    updateLine(line, [...promptTokens, t(current)], true);
+                    await sleep(rand(16, 46));
+                }
+                await sleep(rand(150, 360));
+                updateLine(line, [...promptTokens, t(current)], false);
+            }
+
+            // =================================================================
+            // Live feeds.json Loader
+            // =================================================================
+            async function loadFeeds() {
+                try {
+                    const res = await fetch('./feeds.json', { cache: 'no-store' });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const data = await res.json();
+                    if (!data || typeof data !== 'object') throw new Error('Invalid JSON');
+
+                    feeds = {
+                        updated_at: cleanText(data.updated_at || 'live', 40),
+                        core: Array.isArray(data.core) && data.core.length ? data.core.map((s) => cleanText(s, 40)) : FALLBACK_FEEDS.core,
+                        posit: Array.isArray(data.posit) && data.posit.length ? data.posit : FALLBACK_FEEDS.posit,
+                        tidyverse: Array.isArray(data.tidyverse) && data.tidyverse.length ? data.tidyverse : FALLBACK_FEEDS.tidyverse,
+                        cran: Array.isArray(data.cran) && data.cran.length ? data.cran : FALLBACK_FEEDS.cran,
+                        rweekly: Array.isArray(data.rweekly) && data.rweekly.length ? data.rweekly : FALLBACK_FEEDS.rweekly,
+                        bluesky: Array.isArray(data.bluesky) && data.bluesky.length ? data.bluesky : FALLBACK_FEEDS.bluesky
+                    };
+                    usingLiveFeeds = true;
+                    feedBadge.classList.add('live');
+                    feedBadgeText.textContent = 'Live feeds.json';
+                    feedBadge.title = `Updated: ${feeds.updated_at}`;
+                } catch (_err) {
+                    usingLiveFeeds = false;
+                    feedBadge.classList.remove('live');
+                    feedBadgeText.textContent = 'Built-in Fallback';
+                    feedBadge.title = 'Could not load ./feeds.json; using built-in dataset';
+                }
+            }
+
+            // =================================================================
+            // 1. CORE MAINSTAYS & R DATA SCIENCE PIPELINES (~50% weight)
+            //    Dynamic durations: Quick (3–8s), Medium (15–35s), Long (45–90s+)
+            // =================================================================
+
+            // LONG: Arrow + DuckDB Out-of-Memory Parquet Pipeline
+            async function workflowArrowDuckDB() {
+                const table = pick(['transactions_2026', 'events_clickstream', 'telemetry_iot', 'orders_partitioned']);
+                await typeCommand('~/pipelines', `Rscript 01_etl_${table}.R --threads=8`);
+                addLine([t('── Attaching core packages ────────────────────────────── ', 'c-muted'), t('arrow / duckdb', 'c-info')]);
+                await sleep(260);
+                addLine([t('✔ ', 'c-ok'), 'arrow  18.1.0    ', t('✔ ', 'c-ok'), 'duckdb 1.1.3']);
+                addLine([t('✔ ', 'c-ok'), 'dplyr  1.1.4     ', t('✔ ', 'c-ok'), 'tictoc 1.2.1']);
+                await sleep(320);
+
+                const parts = rand(24, 96);
+                const rowsM = randFloat(18.4, 142.8, 1);
+                addLine([t('> ', 'c-muted'), `ds <- arrow::open_dataset("s3://lake/${table}/", partitioning = "month")`]);
+                await sleep(450);
+                addLine([t('FileSystemDataset with ', 'c-info'), `${parts} Parquet files (${rowsM}M rows, 18 columns)`]);
+                addLine([t('ℹ ', 'c-info'), 'Translating dplyr pipeline to DuckDB SQL execution plan...']);
+                await sleep(500);
+
+                addLine([t('┌────────────────────────────────────────────────────────┐', 'c-muted')]);
+                addLine([t('│ ', 'c-muted'), t('PARQUET_SCAN', 'c-accent'), ` -> FILTER(status != 'void') -> HASH_AGG`]);
+                addLine([t('│ ', 'c-muted'), t('WINDOW_SORT', 'c-accent'), `  -> PROJECTION(lag_rev, roll_7d)`]);
+                addLine([t('└────────────────────────────────────────────────────────┘', 'c-muted')]);
+                await sleep(500);
+
+                // Long ticking progress bar (scaled for ~45-65s feeling at Normal pace)
+                const barLine = addLine([t('DuckDB Executing ', 'c-info'), `[${renderBar(0, 26)}]   0%`]);
+                const steps = 18;
+                for (let i = 1; i <= steps; i++) {
+                    await sleep(rand(1800, 3100));
+                    const pct = Math.round((i / steps) * 100);
+                    const spilled = i > 8 ? ` | temp_spill: ${randFloat(0.2, 2.4, 1)}G` : '';
+                    const color = pct === 100 ? 'c-ok' : 'c-info';
+                    updateLine(barLine, [
+                        t(pct === 100 ? 'DuckDB Completed ' : 'DuckDB Executing ', color),
+                        '[', t(renderBar(pct, 26), color), '] ',
+                        `${String(pct).padStart(3, ' ')}%`,
+                        t(`  mem: ${randFloat(3.8, 11.4, 1)}G${spilled}`, 'c-muted')
+                    ]);
+                }
+                addLine([t('✔ ', 'c-ok'), `Wrote curated feature store to data/processed/${table}_agg/ (${randFloat(1.2, 6.8, 2)} GB)`]);
+                await sleep(700);
+            }
+
+            // MEDIUM: dplyr / tidyr Wrangling with Masking Conflicts & Join Warnings
+            async function workflowDplyrWrangling() {
+                await typeCommand('~/analysis', 'Rscript 02_wrangle_customers.R');
+                addLine([t('── Attaching core tidyverse packages ──────────────────── tidyverse 2.0.0 ──', 'c-muted')]);
+                addLine([t('✔ ', 'c-ok'), 'dplyr   1.1.4    ', t('✔ ', 'c-ok'), 'tidyr   1.3.1']);
+                addLine([t('✔ ', 'c-ok'), 'lubridate 1.9.4  ', t('✔ ', 'c-ok'), 'stringr 1.5.1']);
+                addLine([t('── Conflicts ───────────────────────────────────────── tidyverse_conflicts() ──', 'c-muted')]);
+                addLine([t('✖ ', 'c-err'), 'dplyr::filter() masks stats::filter()']);
+                addLine([t('✖ ', 'c-err'), 'dplyr::lag()    masks stats::lag()']);
+                await sleep(600);
+
+                addLine([t('ℹ ', 'c-info'), 'Joining customer_events with account_tiers on c("account_id", "region")...']);
+                await sleep(1600);
+                addLine([t('Warning message:', 'c-warn')]);
+                addLine([t('In dplyr::left_join(events, tiers, by = c("account_id", "region")) :', 'c-warn')]);
+                addLine([t('  Detected an unexpected many-to-many relationship between `x` and `y`.', 'c-warn')]);
+                addLine([t('  ℹ Row 41829 of `x` matches multiple rows in `y`.', 'c-muted')]);
+                addLine([t('  ℹ Re-running with relationship = "many-to-many" and distinct()...', 'c-info')]);
+                await sleep(2200);
+
+                addLine([t('# A tibble: 4 × 5', 'c-muted')]);
+                addLine([t('  region     n_accounts churn_rate avg_tenure median_mrr', 'c-muted')]);
+                addLine([t('  <chr>           <int>      <dbl>      <dbl>      <dbl>', 'c-muted')]);
+                const regions = ['north_am', 'emea    ', 'apac    ', 'latam   '];
+                for (const reg of regions) {
+                    await sleep(450);
+                    addLine(`1 ${reg}      ${rand(12000, 95000)}      0.0${rand(18, 64)}       ${randFloat(14, 42, 1)}       ${rand(85, 420)}`);
+                }
+                addLine([t('✔ ', 'c-ok'), 'Saved tidy output -> data/interim/customers_wide.parquet']);
+                await sleep(600);
+            }
+
+            // MEDIUM: recipes (tidymodels) Feature Engineering
+            async function workflowRecipes() {
+                await typeCommand('~/models', 'Rscript 03_feature_engineering.R');
+                addLine([t('Loading required package: ', 'c-muted'), t('recipes 1.1.0 (tidymodels)', 'c-info')]);
+                await sleep(450);
+
+                const steps = [
+                    { fn: 'step_impute_median(all_numeric_predictors())', note: 'imputed 14 numeric columns', ms: 1600 },
+                    { fn: 'step_other(all_nominal_predictors(), threshold = 0.02)', note: 'collapsed 38 rare levels -> "other"', ms: 1400 },
+                    { fn: 'step_dummy(all_nominal_predictors(), one_hot = FALSE)', note: 'created 64 indicator columns', ms: 1900 },
+                    { fn: 'step_zv(all_predictors())', note: 'removed 7 zero-variance predictors', ms: 900 },
+                    { fn: 'step_normalize(all_numeric_predictors())', note: 'centered & scaled 82 predictors', ms: 1500 }
+                ];
+
+                addLine([t('ℹ ', 'c-info'), 'Preparing recipe on training split (n = 420,500 rows)...']);
+                for (const st of steps) {
+                    const line = addLine([t('  • ', 'c-accent'), st.fn, t(' ...', 'c-muted')]);
+                    await sleep(st.ms);
+                    updateLine(line, [t('  ✔ ', 'c-ok'), st.fn, t(` (${st.note})`, 'c-muted')]);
+                }
+
+                await sleep(800);
+                addLine([t('ℹ ', 'c-info'), 'Baking training & testing splits...']);
+                await sleep(1400);
+                addLine([t('✔ ', 'c-ok'), 'Recipe baked: 82 predictor columns ready for modeling (0 NAs)']);
+                await sleep(650);
+            }
+
+            // LONG: xgboost / tidymodels k-fold CV & tune_grid()
+            async function workflowTidymodelsCV() {
+                const engine = pick(['xgboost', 'lightgbm', 'ranger']);
+                const folds = 5;
+                const gridSize = 6;
+                await typeCommand('~/models', `Rscript 04_tune_${engine}_cv.R --folds=${folds} --grid=${gridSize}`);
+                addLine([t('── Attaching tidymodels 1.2.0 ──────────────────────────────', 'c-muted')]);
+                addLine([t('✔ ', 'c-ok'), 'parsnip  1.2.1   ', t('✔ ', 'c-ok'), 'tune     1.2.1']);
+                addLine([t('✔ ', 'c-ok'), 'workflows 1.1.4  ', t('✔ ', 'c-ok'), 'yardstick 1.3.1']);
+                addLine([t('ℹ ', 'c-info'), `tune_grid(): evaluating ${gridSize} hyperparameter configs across ${folds}-fold CV`]);
+                await sleep(600);
+
+                const barLine = addLine([t('CV Progress ', 'c-info'), `[${renderBar(0, 24, '=', '-')}]   0%`]);
+                let bestRoc = 0.782;
+                let completed = 0;
+                const total = folds * gridSize;
+
+                for (let f = 1; f <= folds; f++) {
+                    for (let g = 1; g <= gridSize; g++) {
+                        await sleep(rand(1200, 2100)); // ~45–60s total at Normal speed
+                        completed++;
+                        const pct = Math.round((completed / total) * 100);
+                        const roc = parseFloat(randFloat(bestRoc - 0.015, Math.min(0.968, bestRoc + 0.012), 4));
+                        if (roc > bestRoc) bestRoc = roc;
+                        const logLoss = randFloat(0.21, 0.44, 4);
+                        updateLine(barLine, [
+                            t('Fold', 'c-accent'), `0${f}/0${folds} `,
+                            '[', t(renderBar(pct, 24, '=', '-'), pct === 100 ? 'c-ok' : 'c-info'), '] ',
+                            `${String(pct).padStart(3, ' ')}%  `,
+                            t(`roc_auc: ${bestRoc.toFixed(4)}`, 'c-ok'), '  ',
+                            t(`log_loss: ${logLoss}`, 'c-warn')
+                        ]);
+                    }
+                }
+                addLine([t('✔ ', 'c-ok'), `Best config selected: trees=1200, tree_depth=6, learn_rate=0.032 (roc_auc = ${bestRoc.toFixed(4)})`]);
+                await sleep(750);
+            }
+
+            // QUICK: Memory, gc(), lobstr::obj_size() & renv::status()
+            async function workflowQuickR() {
+                const choice = rand(1, 3);
+                if (choice === 1) {
+                    await typeCommand('~/models', 'Rscript -e "gc(); lobstr::obj_size(model_fit)"');
+                    await sleep(450);
+                    addLine('          used (Mb) gc trigger  (Mb) max used  (Mb)');
+                    addLine(`Ncells ${rand(2100000, 4900000)} ${(rand(110, 260)).toFixed(1)}    ${rand(5100000, 8200000)} ${(rand(270, 440)).toFixed(1)}  ${rand(4900000, 7600000)} ${(rand(260, 405)).toFixed(1)}`);
+                    addLine(`Vcells ${rand(18000000, 42000000)} ${(rand(140, 320)).toFixed(1)}   ${rand(50000000, 90000000)} ${(rand(380, 690)).toFixed(1)} ${rand(45000000, 85000000)} ${(rand(340, 645)).toFixed(1)}`);
+                    addLine([t(`${randFloat(48, 312, 1)} MB`, 'c-info')]);
+                } else if (choice === 2) {
+                    await typeCommand('~/rstats-work', 'Rscript -e "renv::status()"');
+                    await sleep(800);
+                    addLine([t('✔ ', 'c-ok'), 'No issues found -- the project is in a consistent state.']);
+                } else {
+                    await typeCommand('~/rstats-work', 'git status -s');
+                    await sleep(350);
+                    addLine([t(' M ', 'c-warn'), 'pipelines/01_etl_transactions_2026.R']);
+                    addLine([t(' M ', 'c-warn'), 'models/04_tune_xgboost_cv.R']);
+                    addLine([t('?? ', 'c-muted'), 'renv.lock.bak']);
+                }
+                await sleep(rand(600, 1100));
+            }
+
+            // MEDIUM: C++ Source Package Compile (Rcpp / arrow / data.table)
+            async function workflowSourceCompile() {
+                const pkg = pick(['data.table', 'Rcpp', 'arrow', 'xgboost']);
+                await typeCommand('~/rstats-work', `Rscript -e "install.packages('${pkg}', type = 'source')"`);
+                addLine([t(`* installing *source* package '${pkg}' ...`, 'c-info')]);
+                await sleep(700);
+                const files = ['init', 'core_ops', 'parallel_sort', 'simd_avx2', 'rcpp_exports'];
+                for (const f of files) {
+                    addLine([t(`g++ -std=gnu++17 -I"/usr/share/R/include" -fpic -O3 -c ${f}.cpp -o ${f}.o`, 'c-muted')]);
+                    await sleep(rand(1100, 2200));
+                }
+                addLine([`g++ -std=gnu++17 -shared -o ${pkg}.so ${files.map((f) => f + '.o').join(' ')}`]);
+                await sleep(1600);
+                addLine([t(`* DONE (${pkg})`, 'c-ok')]);
+                await sleep(700);
+            }
+
+            // =================================================================
+            // 2. POSIT & TIDYVERSE GITHUB RELEASES (~25% weight)
+            // =================================================================
+            async function workflowGithubRelease() {
+                const pool = [...feeds.posit, ...feeds.tidyverse];
+                if (!pool.length) return workflowQuickR();
+
+                const repo = pick(pool);
+                const org = cleanText(repo.org || 'posit-dev', 40);
+                const name = cleanText(repo.name || 'unknown', 60);
+                const desc = cleanText(repo.description || 'R package', 100);
+                const exports = Array.isArray(repo.exports) ? repo.exports.map((e) => cleanText(e, 40)).filter(Boolean) : [];
+
+                await typeCommand('~/rstats-work', `Rscript -e 'pak::pkg_install("${org}/${name}")'`);
+                addLine([t('ℹ ', 'c-info'), `${name}: ${desc}`]);
+                await sleep(500);
+                const barLine = addLine([t(`→ Installing ${org}/${name} `, 'c-info'), `[${renderBar(0, 18)}] 0%`]);
+                for (const p of [35, 70, 100]) {
+                    await sleep(rand(450, 900));
+                    updateLine(barLine, [
+                        t(p === 100 ? `✔ Installed ${org}/${name} ` : `→ Installing ${org}/${name} `, p === 100 ? 'c-ok' : 'c-info'),
+                        '[', t(renderBar(p, 18), p === 100 ? 'c-ok' : 'c-info'), `] ${p}%`
+                    ]);
+                }
+
+                // Reference real exported functions from NAMESPACE when present
+                if (exports.length > 0) {
+                    const fn = pick(exports);
+                    await sleep(450);
+                    await typeCommand('~/rstats-work', `Rscript -e "library(${name}); args(${name}::${fn})"`);
+                    addLine([t(`✔ Loaded ${name} (${exports.length} exported functions inspected)`, 'c-muted')]);
+                }
+                await sleep(750);
+            }
+
+            // =================================================================
+            // 3. RECENT CRAN APPROVALS (~15% weight)
+            // =================================================================
+            async function workflowCranRecent() {
+                if (!feeds.cran.length) return workflowQuickR();
+                const pkg = pick(feeds.cran);
+                const name = cleanText(pkg.name || 'unknown', 50);
+                const ver = cleanText(pkg.version || '0.1.0', 20);
+                const title = cleanText(pkg.title || 'R Package', 90);
+
+                await typeCommand('~/rstats-work', `Rscript -e "pak::pkg_install('${name}')"`);
+                addLine([t('ℹ ', 'c-info'), `CRAN release: ${name} (${ver}) — ${title}`]);
+                await sleep(900);
+                addLine([t(`→ Downloading ${name}_${ver}.tar.gz (${randFloat(0.2, 4.8, 1)} MB)`, 'c-muted')]);
+                await sleep(rand(1100, 1900));
+                addLine([t('✔ ', 'c-ok'), `1 pkg + 2 deps installed in ${randFloat(1.4, 3.9, 1)}s`]);
+                await sleep(700);
+            }
+
+            // =================================================================
+            // 4. BLUESKY #rstats & R WEEKLY HIGHLIGHTS (~10% weight)
+            // =================================================================
+            async function workflowCommunity() {
+                const useBluesky = Math.random() < 0.65 && feeds.bluesky.length > 0;
+                if (useBluesky) {
+                    const post = pick(feeds.bluesky);
+                    const author = cleanText(post.author || 'rstats.bsky.social', 60);
+                    const url = cleanText(post.url || '', 120);
+                    const ghRepo = post.github_repo ? cleanText(post.github_repo, 80) : '';
+
+                    // Single understated comment line (no raw post text clutter)
+                    addLine([t(`# [bsky #rstats] @${author} -> ${url || ghRepo || 'r-project.org'}`, 'c-muted')]);
+                    await sleep(650);
+
+                    if (ghRepo) {
+                        await typeCommand('~/sandbox', `Rscript -e 'pak::pkg_install("${ghRepo}")'`);
+                        await sleep(rand(1200, 2200));
+                        addLine([t('✔ ', 'c-ok'), `Installed ${ghRepo} from GitHub`]);
+                    }
+                } else if (feeds.rweekly.length > 0) {
+                    const ep = pick(feeds.rweekly);
+                    const title = cleanText(ep.title || 'R Weekly Highlights', 120);
+                    addLine([t(`# [R Weekly Highlights] ${title}`, 'c-accent')]);
+                    await sleep(1100);
+                }
+                await sleep(600);
+            }
+
+            // =================================================================
+            // 5. Occasional Linux Background Maintenance & Easter Eggs
+            // =================================================================
+            async function workflowLinuxMaint() {
+                const mode = rand(1, 3);
+                if (mode === 1) {
+                    await typeCommand('~', 'sudo apt-get update && sudo apt-get -s upgrade | head -n 4');
+                    addLine([t('Hit:1 ', 'c-info'), 'http://archive.ubuntu.com/ubuntu noble InRelease']);
+                    addLine([t('Hit:2 ', 'c-info'), 'https://cloud.r-project.org/bin/linux/ubuntu noble-cran40/ InRelease']);
+                    await sleep(900);
+                    addLine([t('✔ ', 'c-ok'), 'Reading package lists... Done']);
+                } else if (mode === 2) {
+                    await typeCommand('~/docker', 'docker pull rocker/tidyverse:latest');
+                    addLine('latest: Pulling from rocker/tidyverse');
+                    addLine([t(`${hex(12)}: Pull complete`, 'c-ok')]);
+                    await sleep(1100);
+                } else {
+                    await typeCommand('~', 'systemctl status rstudio-server.service --no-pager | head -n 3');
+                    addLine([t('● ', 'c-ok'), 'rstudio-server.service - RStudio Server (active: running)']);
+                    await sleep(800);
+                }
+                await sleep(650);
+            }
+
+            const easterEggs = [
+                async () => {
+                    await typeCommand('~', 'sudo make me a sandwich');
+                    addLine('Okay.');
+                    await sleep(900);
+                },
+                async () => {
+                    addLine([t('[INFO] ', 'c-info'), 'Brewing espresso_daemon.service ... ', t('[OK]', 'c-ok')]);
+                    await sleep(800);
+                },
+                async () => {
+                    addLine([t('ℹ ', 'c-info'), 'Validating model on test set: ', t('roc_auc = 1.0000', 'c-warn'), t(' (suspected data leakage)', 'c-muted')]);
+                    await sleep(950);
+                },
+                async () => {
+                    addLine([t('# Answer to life, universe, and set.seed(): ', 'c-muted'), t('42', 'c-accent')]);
+                    await sleep(850);
+                }
+            ];
+
+            // =================================================================
+            // Weighted Scheduler
+            //   ~50% Core pipelines & Rscript workflows
+            //   ~25% Posit / tidyverse GitHub releases
+            //   ~15% Recent CRAN approvals
+            //   ~10% Bluesky #rstats & R Weekly Highlights
+            //   (+ rare Easter egg / Linux maintenance spice)
+            // =================================================================
+            async function pickAndRunNext() {
+                if (Math.random() < 0.06) {
+                    return pick(easterEggs)();
+                }
+                if (Math.random() < 0.07) {
+                    return workflowLinuxMaint();
+                }
+
+                const roll = Math.random();
+                if (roll < 0.50) {
+                    const coreFlow = pick([
+                        workflowArrowDuckDB,
+                        workflowDplyrWrangling,
+                        workflowRecipes,
+                        workflowTidymodelsCV,
+                        workflowQuickR,
+                        workflowSourceCompile
+                    ]);
+                    return coreFlow();
+                }
+                if (roll < 0.75) {
+                    return workflowGithubRelease();
+                }
+                if (roll < 0.90) {
+                    return workflowCranRecent();
+                }
+                return workflowCommunity();
+            }
+
+            async function startScreensaver() {
+                await loadFeeds();
+
+                addLine([t('Ubuntu 24.04.1 LTS', 'c-ok'), ' rstats-workstation tty1']);
+                addLine([t(`R version 4.4.2 | feeds: ${usingLiveFeeds ? 'live (' + feeds.updated_at + ')' : 'built-in fallback'}`, 'c-muted')]);
+                addLine([t('Press Space to pause • Move mouse/tap for controls', 'c-muted')]);
+                addLine('');
+                await sleep(700);
+
+                while (true) {
+                    await pickAndRunNext();
+                    addLine('');
+                    await sleep(rand(260, 580));
+                }
+            }
+
+            // =================================================================
+            // HUD Controls
+            // =================================================================
+            function showHud() {
+                hud.classList.add('visible');
+                clearTimeout(hudTimeout);
+                hudTimeout = setTimeout(() => {
+                    hud.classList.remove('visible');
+                }, 3000);
+            }
+
+            ['mousemove', 'mousedown', 'touchstart'].forEach((evt) => {
+                window.addEventListener(evt, showHud, { passive: true });
+            });
+
+            hud.addEventListener('mouseenter', () => clearTimeout(hudTimeout));
+            hud.addEventListener('mouseleave', () => {
+                hudTimeout = setTimeout(() => hud.classList.remove('visible'), 3000);
+            });
+
+            themeSelect.addEventListener('change', (e) => {
+                document.body.setAttribute('data-theme', e.target.value);
+            });
+
+            speedButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    speedButtons.forEach((b) => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    speedMultiplier = parseFloat(btn.dataset.speed);
+                });
+            });
+
+            function togglePause() {
+                isPaused = !isPaused;
+                btnPause.textContent = isPaused ? 'Resume' : 'Pause';
+                btnPause.classList.toggle('active', isPaused);
+            }
+
+            btnPause.addEventListener('click', togglePause);
+
+            btnClear.addEventListener('click', () => {
+                output.textContent = '';
+                activeCursorEl = null;
+                addLine(makePromptTokens('~/rstats-work'), true);
+            });
+
+            btnFullscreen.addEventListener('click', () => {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen().catch(() => {});
+                    btnFullscreen.textContent = 'Exit Full';
+                } else {
+                    document.exitFullscreen().catch(() => {});
+                    btnFullscreen.textContent = 'Fullscreen';
+                }
+            });
+
+            document.addEventListener('fullscreenchange', () => {
+                btnFullscreen.textContent = document.fullscreenElement ? 'Exit Full' : 'Fullscreen';
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.code === 'Space' && e.target === document.body) {
+                    e.preventDefault();
+                    togglePause();
+                    showHud();
+                }
+            });
+
+            // Boot the screensaver
+            startScreensaver();
+        })();
+    </script>
+</body>
+</html>
