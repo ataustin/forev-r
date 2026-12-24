@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:13:09Z",
+  "updated_at": "2026-12-24T15:17:32Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,23 +13,30 @@
   ],
   "posit": [
     {
+      "name": "positron",
+      "org": "posit-dev",
+      "description": "Positron, a next-generation data science IDE",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "devrel-io",
+      "org": "posit-dev",
+      "description": "R package",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "publisher",
+      "org": "posit-dev",
+      "description": "R package",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
       "name": "pointblank",
       "org": "posit-dev",
       "description": "Data validation toolkit for assessing and monitoring data quality.",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "great-docs",
-      "org": "posit-dev",
-      "description": "Create a beautiful and comprehensive Python project website with Great Docs",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "commons",
-      "org": "posit-dev",
-      "description": "AI Agents for Data Analysis",
       "exports": [],
       "source": "github:posit-dev"
     },
@@ -41,26 +48,10 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "querychat",
+      "name": "posit-sdk-py",
       "org": "posit-dev",
-      "description": "Chat with your data in R and Python",
+      "description": "Posit SDK for Python",
       "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "automerge-r",
-      "org": "posit-dev",
-      "description": "R Bindings for the Automerge CRDT Library",
-      "exports": [
-        "AM_MARK_EXPAND_AFTER",
-        "AM_MARK_EXPAND_BEFORE",
-        "AM_MARK_EXPAND_BOTH",
-        "AM_MARK_EXPAND_NONE",
-        "AM_OBJ_TYPE_LIST",
-        "AM_OBJ_TYPE_MAP",
-        "AM_OBJ_TYPE_TEXT",
-        "AM_ROOT"
-      ],
       "source": "github:posit-dev"
     }
   ],
@@ -248,78 +239,241 @@
   "rweekly": [],
   "bluesky": [
     {
-      "author": "gogmanager.bsky.social",
-      "text": "Where's the histogram function? There isn't one. Build histograms and scatter plots from marks, in R, Python, Julia and JavaScript.  Free book, chapter Choosing a mark: psychometri",
+      "author": "jonthegeek.com",
+      "text": "My #PositConf2026 talk is on YouTube! youtu.be/Fj-CXU6O7jw?...  I'll push a new release of {stbl} to CRAN in a few days, too! Lots of bug fixes and speed improvements, plus the fin",
+      "url": "https://youtu.be/Fj-CXU6O7jw?si=w4MPJsWoGlptGF29",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
-      "author": "chrisadamsecon.bsky.social",
-      "text": "Day 6 of the flu. Here is my Apple II LOGO emulator in R. This is just turtle graphics. There is no text parsing or lists in this version. Created with ChatGPT using my old Scratch",
+      "author": "alcyonecraft.bsky.social",
+      "text": "Pooled CDC/NCHS NHIS 2023-2024 (62,151 adults, 258.9M weighted): uninsured adults show OR=6.12 for cost-forgone medical care. Free MIT weight helper & sample: https://github.com/al",
+      "url": "https://github.com/alcyonecraft/nhis-clean-data-starter",
+      "github_repo": "alcyonecraft/nhis-clean-data-starter",
       "source": "bluesky"
     },
     {
-      "author": "datascienceplus.bsky.social",
-      "text": "Oneway ANOVA Explanation and Example in R; Part 2  #rstats",
+      "author": "blakerobmills.bsky.social",
+      "text": "❤️🩵New R Package🩵❤️  I've had WOR$T GIRL IN AMERICA and wor$t man in america on repeat all year, so I made palettes for them!   Introducing {slayyyteR}: 21 color palettes for data ",
+      "url": "https://github.com/BlakeRMills/slayyyteR",
+      "github_repo": "BlakeRMills/slayyyteR",
       "source": "bluesky"
     },
     {
-      "author": "josiah.rs",
-      "text": "🎄 For christmas im buying a mini-pc from FB marketplace to make it a data science deployment server.  1. Destroy windows 2. Install Ubuntu, R, Julia, Python 3. Install @ricochet.rs",
+      "author": "wpball.com",
+      "text": "If, like me, you're cooking Christmas dinner this year, I've built a tool in R to help you work out the cooking order.  Put in your dishes, turkey weight and meal time, and it give",
+      "url": "https://github.com/will-ball/Christmas_Dinner_Timings",
+      "github_repo": "will-ball/Christmas_Dinner_Timings",
       "source": "bluesky"
     },
     {
-      "author": "r-user-community.bsky.social",
-      "text": "The Call for Proposals for useR!2027 has been open since 15 December! Join the R community in Santiago, Chile (20–23 July 2027). Submissions are open for talks, lightning talks, po",
+      "author": "alcyonecraft.bsky.social",
+      "text": "FDA FAERS (2025Q4-2026Q3): 1,626,375 raw DEMO rows -> 1,513,002 dedup cases -> 138,487 drug-PT pairs (74,426 positive ROR/PRR/IC025 signals). Free MIT signal CLI: https://github.co",
+      "url": "https://github.com/alcyonecraft/faers-signal-starter",
+      "github_repo": "alcyonecraft/faers-signal-starter",
       "source": "bluesky"
     },
     {
-      "author": "gp-pulipaka.bsky.social",
-      "text": "#BigData #Analytics #DataScience #AI #MachineLearning #NLProc #LLM #IoT #IIoT #PyTorch #Python #RStats #TensorFlow #Java #JavaScript #ReactJS #GoLang #CloudComputing #Serverless #D",
+      "author": "alcyonecraft.bsky.social",
+      "text": "Audited 28,760 Phase II-IV trials (2018-2025) from ClinicalTrials.gov API v2: 7,801 terminated/withdrawn. Top stop driver = Funding/Sponsor (2,117) ahead of Accrual (1,98... https:",
+      "url": "https://github.com/alcyonecraft/clinicaltrials-clean-data-starter",
+      "github_repo": "alcyonecraft/clinicaltrials-clean-data-starter",
       "source": "bluesky"
     },
     {
-      "author": "teeeeeeeee.bsky.social",
-      "text": "ahead (Time Series Forecasting with uncertainty quantification) gets a lot faster to install: most dependencies are now optional https://thierrymoudiki.github.io/blog/2026/09/08/r/",
+      "author": "scholzmx.bsky.social",
+      "text": "ry, my R typechecker has crossed the 10k downloads when combining download numbers of github releases and the positron extension.  If you're one of them, I'd love to hear about you",
+      "url": "https://github.com/sims1253/ry",
+      "github_repo": "sims1253/ry",
+      "source": "bluesky"
+    },
+    {
+      "author": "smachlis.bsky.social",
+      "text": "{LearnTidyMl} is \"an interactive R package with Shiny interface that helps users select appropriate machine learning methods based on their data characteristics. Designed for educa",
+      "url": "https://github.com/jasongeslois/LearnTidyML",
+      "github_repo": "jasongeslois/LearnTidyML",
+      "source": "bluesky"
+    },
+    {
+      "author": "scholzmx.bsky.social",
+      "text": "People of ry: 0.17 is out! The R LSP now supports cross-file Go-to-Definition and Find-References, and type errors show where a value got its type, even across files.  Big thanks t",
+      "url": "https://github.com/sims1253/ry/releases/tag/v0.17.0",
+      "github_repo": "sims1253/ry",
+      "source": "bluesky"
+    },
+    {
+      "author": "karaman.is",
+      "text": "This week's #TidyTuesday is about TIME's Person of the Year. Out of 106 names in 100 years, 8 are women. A typographic approach, using {string2path} to stretch the names.  Code: gi",
+      "url": "https://github.com/gkaramanis/tidytuesday/tree/master/2026/2026-week_51",
+      "github_repo": "gkaramanis/tidytuesday",
+      "source": "bluesky"
+    },
+    {
+      "author": "alcyonecraft.bsky.social",
+      "text": "4 silent traps in NHANES 2011-2023 merging: _J vs P_ overlap, LBXTR->LBXTLG rename, SAS 5.4e-79 zero underflow & 9.2-yr weights. Free MIT weight calculator + starter: https://githu",
+      "url": "https://github.com/alcyonecraft/nhanes-clean-data-starter",
+      "github_repo": "alcyonecraft/nhanes-clean-data-starter",
+      "source": "bluesky"
+    },
+    {
+      "author": "rmp-deb.bsky.social",
+      "text": "introTree is now on CRAN   ANGSD and Dsuite report a D-statistic for every trio arrangement, but only the one matching your species tree is interpretable. introTree keeps those and",
+      "url": "https://github.com/RMP-deb/introTree",
+      "github_repo": "RMP-deb/introTree",
+      "source": "bluesky"
+    },
+    {
+      "author": "czep.net",
+      "text": "Hello #rstats peeps!  7 years ago I started thinking about what a front-end for EDA would look like. My POC was awful, but this is slightly better and has a cute name: `Darby` is D",
+      "url": "https://github.com/czep/darby",
+      "github_repo": "czep/darby",
+      "source": "bluesky"
+    },
+    {
+      "author": "pp0196.bsky.social",
+      "text": "piknit: Embed the #Pi coding agent in R, durable in #DuckDB, scriptable from #RStats, and executable inside knitr documents.  Because why not extending R with the best LLM loop out",
+      "url": "https://github.com/RGenomicsETL/piknit/",
+      "github_repo": "RGenomicsETL/piknit",
+      "source": "bluesky"
+    },
+    {
+      "author": "ab604.uk",
+      "text": "I've updated my coding R skills and created a partner python skills repo. The two repos are designed to work together, which means some trade-offs, but hopefully a smooth R and pyt",
+      "url": "https://github.com/ab604/python-skills",
+      "github_repo": "ab604/python-skills",
+      "source": "bluesky"
+    },
+    {
+      "author": "aymennasri.bsky.social",
+      "text": "How come I just discovered R-universe!  This thing is amazing for search for #rstats material.",
+      "url": "https://r-universe.dev",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "scottakenhead.bsky.social",
+      "text": "and don’t overlook: r-universe.dev/search  🤯  #rstats",
+      "url": "https://r-universe.dev/search",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "noamross.net",
+      "text": "If you work with #rstats in science, you'll find rOpenSci here! We - Peer-review software to make it more trustworthy  - Build #rstats infrastructure like r-universe.dev - Mentor n",
+      "url": "https://r-universe.dev",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "datazoogang.de",
+      "text": "If you develop #rstats 📦 and don't know about  r-universe.dev ,  give it a try, it is really good! For example, r-universe.dev/search/ allows you to identify the #rstats 📦 you cont",
+      "url": "https://r-universe.dev",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
-      "text": "CRAN readmissions: fixedincome #rstats ",
+      "text": "New CRAN package lunarcast with initial version 0.3.0 #rstats https://cran.r-project.org/package=lunarcast",
+      "url": "https://cran.r-project.org/package=lunarcast",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package pubsubr with initial version 1.0.4 #rstats https://cran.r-project.org/package=pubsubr",
+      "url": "https://cran.r-project.org/package=pubsubr",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package libqe with initial version 0.2.7 #rstats https://cran.r-project.org/package=libqe",
+      "url": "https://cran.r-project.org/package=libqe",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package capre with initial version 0.3.0 #rstats https://cran.r-project.org/package=capre",
+      "url": "https://cran.r-project.org/package=capre",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package WRite with initial version 0.4.0 #rstats https://cran.r-project.org/package=WRite",
+      "url": "https://cran.r-project.org/package=WRite",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package vpndetection with initial version 1.0.0 #rstats https://cran.r-project.org/package=vpndetection",
+      "url": "https://cran.r-project.org/package=vpndetection",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package saunadata with initial version 1.0.0 #rstats https://cran.r-project.org/package=saunadata",
+      "url": "https://cran.r-project.org/package=saunadata",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package pedkindraw with initial version 1.0.0 #rstats https://cran.r-project.org/package=pedkindraw",
+      "url": "https://cran.r-project.org/package=pedkindraw",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package internetdata with initial version 1.0.0 #rstats https://cran.r-project.org/package=internetdata",
+      "url": "https://cran.r-project.org/package=internetdata",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package fhirviews with initial version 0.5.1 #rstats https://cran.r-project.org/package=fhirviews",
+      "url": "https://cran.r-project.org/package=fhirviews",
+      "github_repo": {},
       "source": "bluesky"
     },
     {
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package betascoreBP with initial version 0.1.0 #rstats https://cran.r-project.org/package=betascoreBP",
+      "url": "https://cran.r-project.org/package=betascoreBP",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package rbe with initial version 0.1.0 #rstats https://cran.r-project.org/package=rbe",
+      "url": "https://cran.r-project.org/package=rbe",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package QuipuDocs with initial version 0.3.0 #rstats https://cran.r-project.org/package=QuipuDocs",
+      "url": "https://cran.r-project.org/package=QuipuDocs",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package ltcodes with initial version 0.1.0 #rstats https://cran.r-project.org/package=ltcodes",
+      "url": "https://cran.r-project.org/package=ltcodes",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package ggplot3d with initial version 0.1.0 #rstats https://cran.r-project.org/package=ggplot3d",
+      "url": "https://cran.r-project.org/package=ggplot3d",
+      "github_repo": {},
       "source": "bluesky"
     }
   ]
