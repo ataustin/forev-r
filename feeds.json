@@ -1,0 +1,326 @@
+{
+  "updated_at": "2026-12-24T00:13:09Z",
+  "core": [
+    "xgboost",
+    "arrow",
+    "duckdb",
+    "tidymodels",
+    "dplyr",
+    "tidyr",
+    "recipes",
+    "data.table",
+    "targets"
+  ],
+  "posit": [
+    {
+      "name": "pointblank",
+      "org": "posit-dev",
+      "description": "Data validation toolkit for assessing and monitoring data quality.",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "great-docs",
+      "org": "posit-dev",
+      "description": "Create a beautiful and comprehensive Python project website with Great Docs",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "commons",
+      "org": "posit-dev",
+      "description": "AI Agents for Data Analysis",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "great-tables",
+      "org": "posit-dev",
+      "description": "Make awesome display tables using Python",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "querychat",
+      "org": "posit-dev",
+      "description": "Chat with your data in R and Python",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "automerge-r",
+      "org": "posit-dev",
+      "description": "R Bindings for the Automerge CRDT Library",
+      "exports": [
+        "AM_MARK_EXPAND_AFTER",
+        "AM_MARK_EXPAND_BEFORE",
+        "AM_MARK_EXPAND_BOTH",
+        "AM_MARK_EXPAND_NONE",
+        "AM_OBJ_TYPE_LIST",
+        "AM_OBJ_TYPE_MAP",
+        "AM_OBJ_TYPE_TEXT",
+        "AM_ROOT"
+      ],
+      "source": "github:posit-dev"
+    }
+  ],
+  "tidyverse": [
+    {
+      "name": "googledrive",
+      "org": "tidyverse",
+      "description": "Google Drive R API",
+      "exports": [
+        "%>%",
+        "as_dribble",
+        "as_id",
+        "as_shared_drive",
+        "confirm_dribble",
+        "confirm_single_file",
+        "confirm_some_files",
+        "do_paginated_request"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "googlesheets4",
+      "org": "tidyverse",
+      "description": "Google Spreadsheets R API",
+      "exports": [
+        "%>%",
+        "anchored",
+        "as_sheets_id",
+        "cell_cols",
+        "cell_limits",
+        "cell_rows",
+        "gs4_api_key",
+        "gs4_auth"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "ellmer",
+      "org": "tidyverse",
+      "description": "Call LLM APIs from R",
+      "exports": [
+        "AssistantPartialTurn",
+        "AssistantTurn",
+        "Chat",
+        "Content",
+        "ContentCitation",
+        "ContentDocument",
+        "ContentImage",
+        "ContentImageInline"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "haven",
+      "org": "tidyverse",
+      "description": "Read SPSS, Stata and SAS files from R",
+      "exports": [
+        "meta<-",
+        "as_factor",
+        "format_tagged_na",
+        "is.labelled",
+        "is_tagged_na",
+        "labelled",
+        "labelled_spss",
+        "meta"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "vitals",
+      "org": "tidyverse",
+      "description": "Large language model evaluation for R",
+      "exports": [
+        "Task",
+        "claude_code",
+        "codex",
+        "detect_answer",
+        "detect_exact",
+        "detect_includes",
+        "detect_match",
+        "detect_pattern"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "data-dict",
+      "org": "tidyverse",
+      "description": "R package",
+      "exports": [],
+      "source": "github:tidyverse"
+    }
+  ],
+  "cran": [
+    {
+      "name": "a11yShiny",
+      "version": "0.1.4",
+      "title": "Accessibility Enhancements to Popular R Shiny Functions",
+      "source": "cran"
+    },
+    {
+      "name": "a5R",
+      "version": "1.0.0",
+      "title": "'A5' Discrete Global Grid System",
+      "source": "cran"
+    },
+    {
+      "name": "aae.pop",
+      "version": "0.2.0",
+      "title": "Flexible Population Dynamics Simulations",
+      "source": "cran"
+    },
+    {
+      "name": "AalenJohansen",
+      "version": "1.0",
+      "title": "Conditional Aalen-Johansen Estimation",
+      "source": "cran"
+    },
+    {
+      "name": "aamatch",
+      "version": "0.4.5",
+      "title": "Artless Automatic or Artful Multivariate Matching for Observational Studies",
+      "source": "cran"
+    },
+    {
+      "name": "aanova",
+      "version": "1.0.1",
+      "title": "Robust Ecological and Fisheries Data Analysis and Visualization",
+      "source": "cran"
+    },
+    {
+      "name": "AATtools",
+      "version": "0.0.3",
+      "title": "Reliability and Scoring Routines for the Approach-Avoidance Task",
+      "source": "cran"
+    },
+    {
+      "name": "ABACUS",
+      "version": "1.0.0",
+      "title": "Apps Based Activities for Communicating and Understanding Statistics",
+      "source": "cran"
+    },
+    {
+      "name": "abasequence",
+      "version": "0.1.0",
+      "title": "Coding 'ABA' Patterns for Sequence Data",
+      "source": "cran"
+    },
+    {
+      "name": "abba",
+      "version": "0.2.0",
+      "title": "Batch Execution of R Programs on 'Kubernetes', 'SLURM', and 'Posit Workbench'",
+      "source": "cran"
+    },
+    {
+      "name": "abbreviate",
+      "version": "0.1",
+      "title": "Readable String Abbreviation",
+      "source": "cran"
+    },
+    {
+      "name": "abc",
+      "version": "2.2.2",
+      "title": "Tools for Approximate Bayesian Computation (ABC)",
+      "source": "cran"
+    },
+    {
+      "name": "abc.data",
+      "version": "1.1",
+      "title": "Data Only: Tools for Approximate Bayesian Computation (ABC)",
+      "source": "cran"
+    },
+    {
+      "name": "ABC.RAP",
+      "version": "0.9.0",
+      "title": "Array Based CpG Region Analysis Pipeline",
+      "source": "cran"
+    },
+    {
+      "name": "ABCanalysis",
+      "version": "1.2.1",
+      "title": "Computed ABC Analysis",
+      "source": "cran"
+    }
+  ],
+  "rweekly": [],
+  "bluesky": [
+    {
+      "author": "gogmanager.bsky.social",
+      "text": "Where's the histogram function? There isn't one. Build histograms and scatter plots from marks, in R, Python, Julia and JavaScript.  Free book, chapter Choosing a mark: psychometri",
+      "source": "bluesky"
+    },
+    {
+      "author": "chrisadamsecon.bsky.social",
+      "text": "Day 6 of the flu. Here is my Apple II LOGO emulator in R. This is just turtle graphics. There is no text parsing or lists in this version. Created with ChatGPT using my old Scratch",
+      "source": "bluesky"
+    },
+    {
+      "author": "datascienceplus.bsky.social",
+      "text": "Oneway ANOVA Explanation and Example in R; Part 2  #rstats",
+      "source": "bluesky"
+    },
+    {
+      "author": "josiah.rs",
+      "text": "🎄 For christmas im buying a mini-pc from FB marketplace to make it a data science deployment server.  1. Destroy windows 2. Install Ubuntu, R, Julia, Python 3. Install @ricochet.rs",
+      "source": "bluesky"
+    },
+    {
+      "author": "r-user-community.bsky.social",
+      "text": "The Call for Proposals for useR!2027 has been open since 15 December! Join the R community in Santiago, Chile (20–23 July 2027). Submissions are open for talks, lightning talks, po",
+      "source": "bluesky"
+    },
+    {
+      "author": "gp-pulipaka.bsky.social",
+      "text": "#BigData #Analytics #DataScience #AI #MachineLearning #NLProc #LLM #IoT #IIoT #PyTorch #Python #RStats #TensorFlow #Java #JavaScript #ReactJS #GoLang #CloudComputing #Serverless #D",
+      "source": "bluesky"
+    },
+    {
+      "author": "teeeeeeeee.bsky.social",
+      "text": "ahead (Time Series Forecasting with uncertainty quantification) gets a lot faster to install: most dependencies are now optional https://thierrymoudiki.github.io/blog/2026/09/08/r/",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "CRAN readmissions: fixedincome #rstats ",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package WRite with initial version 0.4.0 #rstats https://cran.r-project.org/package=WRite",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package vpndetection with initial version 1.0.0 #rstats https://cran.r-project.org/package=vpndetection",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package saunadata with initial version 1.0.0 #rstats https://cran.r-project.org/package=saunadata",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package pedkindraw with initial version 1.0.0 #rstats https://cran.r-project.org/package=pedkindraw",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package internetdata with initial version 1.0.0 #rstats https://cran.r-project.org/package=internetdata",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package fhirviews with initial version 0.5.1 #rstats https://cran.r-project.org/package=fhirviews",
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package betascoreBP with initial version 0.1.0 #rstats https://cran.r-project.org/package=betascoreBP",
+      "source": "bluesky"
+    }
+  ]
+}
