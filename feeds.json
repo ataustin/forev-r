@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T15:17:32Z",
+  "updated_at": "2026-12-25T15:22:12Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,21 +13,7 @@
   ],
   "posit": [
     {
-      "name": "positron",
-      "org": "posit-dev",
-      "description": "Positron, a next-generation data science IDE",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
       "name": "devrel-io",
-      "org": "posit-dev",
-      "description": "R package",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "publisher",
       "org": "posit-dev",
       "description": "R package",
       "exports": [],
@@ -41,6 +27,20 @@
       "source": "github:posit-dev"
     },
     {
+      "name": "great-docs",
+      "org": "posit-dev",
+      "description": "Create a beautiful and comprehensive Python project website with Great Docs",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "open-source-website",
+      "org": "posit-dev",
+      "description": "Posit Open Source Website",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
       "name": "great-tables",
       "org": "posit-dev",
       "description": "Make awesome display tables using Python",
@@ -48,9 +48,9 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "posit-sdk-py",
+      "name": "positron",
       "org": "posit-dev",
-      "description": "Posit SDK for Python",
+      "description": "Positron, a next-generation data science IDE",
       "exports": [],
       "source": "github:posit-dev"
     }
@@ -239,6 +239,27 @@
   "rweekly": [],
   "bluesky": [
     {
+      "author": "karaman.is",
+      "text": "This week's #TidyTuesday is about treasure finds in England, Wales and Northern Ireland.  Code: github.com/gkaramanis/t...  #RStats #dataviz",
+      "url": "https://github.com/gkaramanis/tidytuesday/tree/master/2026/2026-week_52",
+      "github_repo": "gkaramanis/tidytuesday",
+      "source": "bluesky"
+    },
+    {
+      "author": "alcyonecraft.bsky.social",
+      "text": "Before/After R survival plots without survminer conflicts: pure ggplot2 + survival KM curves & Risk Tables (MIT): https://github.com/alcyonecraft/r-biomed-figure-starter #AcademicS",
+      "url": "https://github.com/alcyonecraft/r-biomed-figure-starter",
+      "github_repo": "alcyonecraft/r-biomed-figure-starter",
+      "source": "bluesky"
+    },
+    {
+      "author": "josiah.rs",
+      "text": "👇 {plumber} web app hosted on @ricochet.rs   ricochet.datasci.win/app/hello-fr...  📦 GitHub repo: github.com/JosiahParry/...  ^ going to be filling this out with a blog post over t",
+      "url": "https://ricochet.datasci.win/app/hello-from-ricochet/",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
       "author": "jonthegeek.com",
       "text": "My #PositConf2026 talk is on YouTube! youtu.be/Fj-CXU6O7jw?...  I'll push a new release of {stbl} to CRAN in a few days, too! Lots of bug fixes and speed improvements, plus the fin",
       "url": "https://youtu.be/Fj-CXU6O7jw?si=w4MPJsWoGlptGF29",
@@ -323,27 +344,6 @@
       "source": "bluesky"
     },
     {
-      "author": "czep.net",
-      "text": "Hello #rstats peeps!  7 years ago I started thinking about what a front-end for EDA would look like. My POC was awful, but this is slightly better and has a cute name: `Darby` is D",
-      "url": "https://github.com/czep/darby",
-      "github_repo": "czep/darby",
-      "source": "bluesky"
-    },
-    {
-      "author": "pp0196.bsky.social",
-      "text": "piknit: Embed the #Pi coding agent in R, durable in #DuckDB, scriptable from #RStats, and executable inside knitr documents.  Because why not extending R with the best LLM loop out",
-      "url": "https://github.com/RGenomicsETL/piknit/",
-      "github_repo": "RGenomicsETL/piknit",
-      "source": "bluesky"
-    },
-    {
-      "author": "ab604.uk",
-      "text": "I've updated my coding R skills and created a partner python skills repo. The two repos are designed to work together, which means some trade-offs, but hopefully a smooth R and pyt",
-      "url": "https://github.com/ab604/python-skills",
-      "github_repo": "ab604/python-skills",
-      "source": "bluesky"
-    },
-    {
       "author": "aymennasri.bsky.social",
       "text": "How come I just discovered R-universe!  This thing is amazing for search for #rstats material.",
       "url": "https://r-universe.dev",
@@ -368,6 +368,20 @@
       "author": "datazoogang.de",
       "text": "If you develop #rstats 📦 and don't know about  r-universe.dev ,  give it a try, it is really good! For example, r-universe.dev/search/ allows you to identify the #rstats 📦 you cont",
       "url": "https://r-universe.dev",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package spatialcluster with initial version 0.3.0 #rstats https://cran.r-project.org/package=spatialcluster",
+      "url": "https://cran.r-project.org/package=spatialcluster",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package bonsaiforest2 with initial version 0.1.0 #rstats https://cran.r-project.org/package=bonsaiforest2",
+      "url": "https://cran.r-project.org/package=bonsaiforest2",
       "github_repo": {},
       "source": "bluesky"
     },
@@ -459,20 +473,6 @@
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package QuipuDocs with initial version 0.3.0 #rstats https://cran.r-project.org/package=QuipuDocs",
       "url": "https://cran.r-project.org/package=QuipuDocs",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package ltcodes with initial version 0.1.0 #rstats https://cran.r-project.org/package=ltcodes",
-      "url": "https://cran.r-project.org/package=ltcodes",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package ggplot3d with initial version 0.1.0 #rstats https://cran.r-project.org/package=ggplot3d",
-      "url": "https://cran.r-project.org/package=ggplot3d",
       "github_repo": {},
       "source": "bluesky"
     }
