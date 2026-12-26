@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T15:22:12Z",
+  "updated_at": "2026-12-26T14:35:44Z",
   "core": [
     "xgboost",
     "arrow",
@@ -27,9 +27,9 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "great-docs",
+      "name": "great-tables",
       "org": "posit-dev",
-      "description": "Create a beautiful and comprehensive Python project website with Great Docs",
+      "description": "Make awesome display tables using Python",
       "exports": [],
       "source": "github:posit-dev"
     },
@@ -41,21 +41,37 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "great-tables",
+      "name": "rsconnect-python",
       "org": "posit-dev",
-      "description": "Make awesome display tables using Python",
+      "description": "The Posit Connect command-line interface.",
       "exports": [],
       "source": "github:posit-dev"
     },
     {
-      "name": "positron",
+      "name": "great-docs",
       "org": "posit-dev",
-      "description": "Positron, a next-generation data science IDE",
+      "description": "Create a beautiful and comprehensive Python project website with Great Docs",
       "exports": [],
       "source": "github:posit-dev"
     }
   ],
   "tidyverse": [
+    {
+      "name": "tibble",
+      "org": "tidyverse",
+      "description": "A modern re-imagining of the data frame",
+      "exports": [
+        "%>%",
+        "add_case",
+        "add_column",
+        "add_row",
+        "as.tibble",
+        "as_data_frame",
+        "as_tibble",
+        "as_tibble_col"
+      ],
+      "source": "github:tidyverse"
+    },
     {
       "name": "googledrive",
       "org": "tidyverse",
@@ -134,13 +150,6 @@
         "detect_match",
         "detect_pattern"
       ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "data-dict",
-      "org": "tidyverse",
-      "description": "R package",
-      "exports": [],
       "source": "github:tidyverse"
     }
   ],
@@ -239,6 +248,20 @@
   "rweekly": [],
   "bluesky": [
     {
+      "author": "alcyonecraft.bsky.social",
+      "text": "Stop fighting misaligned PRISMA boxes before submission: deterministic RIS/BibTeX deduplication + JSON-driven 400 dpi PRISMA 2020 & RoB 2 plots: https://github.com/alcyonecraft/pri",
+      "url": "https://github.com/alcyonecraft/prisma2020-starter",
+      "github_repo": "alcyonecraft/prisma2020-starter",
+      "source": "bluesky"
+    },
+    {
+      "author": "pp0196.bsky.social",
+      "text": "solveit like  pi roam + quarto plugin for the love of the art Local or remote execution backend (like colab), all languages supported by quarto and more !  #Rstats   github.com/sou",
+      "url": "https://github.com/sounkou-bioinfo/pi-roam-quarto",
+      "github_repo": "sounkou-bioinfo/pi-roam-quarto",
+      "source": "bluesky"
+    },
+    {
       "author": "karaman.is",
       "text": "This week's #TidyTuesday is about treasure finds in England, Wales and Northern Ireland.  Code: github.com/gkaramanis/t...  #RStats #dataviz",
       "url": "https://github.com/gkaramanis/tidytuesday/tree/master/2026/2026-week_52",
@@ -330,20 +353,6 @@
       "source": "bluesky"
     },
     {
-      "author": "alcyonecraft.bsky.social",
-      "text": "4 silent traps in NHANES 2011-2023 merging: _J vs P_ overlap, LBXTR->LBXTLG rename, SAS 5.4e-79 zero underflow & 9.2-yr weights. Free MIT weight calculator + starter: https://githu",
-      "url": "https://github.com/alcyonecraft/nhanes-clean-data-starter",
-      "github_repo": "alcyonecraft/nhanes-clean-data-starter",
-      "source": "bluesky"
-    },
-    {
-      "author": "rmp-deb.bsky.social",
-      "text": "introTree is now on CRAN   ANGSD and Dsuite report a D-statistic for every trio arrangement, but only the one matching your species tree is interpretable. introTree keeps those and",
-      "url": "https://github.com/RMP-deb/introTree",
-      "github_repo": "RMP-deb/introTree",
-      "source": "bluesky"
-    },
-    {
       "author": "aymennasri.bsky.social",
       "text": "How come I just discovered R-universe!  This thing is amazing for search for #rstats material.",
       "url": "https://r-universe.dev",
@@ -368,6 +377,13 @@
       "author": "datazoogang.de",
       "text": "If you develop #rstats 📦 and don't know about  r-universe.dev ,  give it a try, it is really good! For example, r-universe.dev/search/ allows you to identify the #rstats 📦 you cont",
       "url": "https://r-universe.dev",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package raylibr with initial version 6.0.7 #rstats https://cran.r-project.org/package=raylibr",
+      "url": "https://cran.r-project.org/package=raylibr",
       "github_repo": {},
       "source": "bluesky"
     },
@@ -466,13 +482,6 @@
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package rbe with initial version 0.1.0 #rstats https://cran.r-project.org/package=rbe",
       "url": "https://cran.r-project.org/package=rbe",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package QuipuDocs with initial version 0.3.0 #rstats https://cran.r-project.org/package=QuipuDocs",
-      "url": "https://cran.r-project.org/package=QuipuDocs",
       "github_repo": {},
       "source": "bluesky"
     }
