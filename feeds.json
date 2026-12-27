@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T14:35:44Z",
+  "updated_at": "2026-12-27T14:58:05Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,16 +13,16 @@
   ],
   "posit": [
     {
-      "name": "devrel-io",
+      "name": "pointblank",
       "org": "posit-dev",
-      "description": "R package",
+      "description": "Data validation toolkit for assessing and monitoring data quality.",
       "exports": [],
       "source": "github:posit-dev"
     },
     {
-      "name": "pointblank",
+      "name": "mcp-console",
       "org": "posit-dev",
-      "description": "Data validation toolkit for assessing and monitoring data quality.",
+      "description": "A sandboxed interactive data workbench for agents",
       "exports": [],
       "source": "github:posit-dev"
     },
@@ -34,23 +34,28 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "open-source-website",
+      "name": "devrel-io",
       "org": "posit-dev",
-      "description": "Posit Open Source Website",
+      "description": "R package",
       "exports": [],
       "source": "github:posit-dev"
     },
     {
-      "name": "rsconnect-python",
+      "name": "r-yaml12",
       "org": "posit-dev",
-      "description": "The Posit Connect command-line interface.",
-      "exports": [],
+      "description": "Modern YAML 1.2 parser/emitter for R, written in Rust",
+      "exports": [
+        "format_yaml",
+        "parse_yaml",
+        "read_yaml",
+        "write_yaml"
+      ],
       "source": "github:posit-dev"
     },
     {
-      "name": "great-docs",
+      "name": "yamark",
       "org": "posit-dev",
-      "description": "Create a beautiful and comprehensive Python project website with Great Docs",
+      "description": "A fast formatter for YAML and Markdown.",
       "exports": [],
       "source": "github:posit-dev"
     }
@@ -105,6 +110,16 @@
       "source": "github:tidyverse"
     },
     {
+      "name": "dtplyr",
+      "org": "tidyverse",
+      "description": "Data table backend for dplyr",
+      "exports": [
+        ".datatable.aware",
+        "lazy_dt"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
       "name": "ellmer",
       "org": "tidyverse",
       "description": "Call LLM APIs from R",
@@ -133,22 +148,6 @@
         "labelled",
         "labelled_spss",
         "meta"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "vitals",
-      "org": "tidyverse",
-      "description": "Large language model evaluation for R",
-      "exports": [
-        "Task",
-        "claude_code",
-        "codex",
-        "detect_answer",
-        "detect_exact",
-        "detect_includes",
-        "detect_match",
-        "detect_pattern"
       ],
       "source": "github:tidyverse"
     }
@@ -382,6 +381,62 @@
     },
     {
       "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package topo with initial version 0.1.0 #rstats https://cran.r-project.org/package=topo",
+      "url": "https://cran.r-project.org/package=topo",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package sdvplotR with initial version 0.3.0 #rstats https://cran.r-project.org/package=sdvplotR",
+      "url": "https://cran.r-project.org/package=sdvplotR",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package restaurabee with initial version 0.3.0 #rstats https://cran.r-project.org/package=restaurabee",
+      "url": "https://cran.r-project.org/package=restaurabee",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package protectBayes with initial version 0.1.0 #rstats https://cran.r-project.org/package=protectBayes",
+      "url": "https://cran.r-project.org/package=protectBayes",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package HMRisk with initial version 1.0.0 #rstats https://cran.r-project.org/package=HMRisk",
+      "url": "https://cran.r-project.org/package=HMRisk",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package CompositionalPDA with initial version 1.0 #rstats https://cran.r-project.org/package=CompositionalPDA",
+      "url": "https://cran.r-project.org/package=CompositionalPDA",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package cibec with initial version 0.3.1 #rstats https://cran.r-project.org/package=cibec",
+      "url": "https://cran.r-project.org/package=cibec",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package dpdscale with initial version 0.1.0 #rstats https://cran.r-project.org/package=dpdscale",
+      "url": "https://cran.r-project.org/package=dpdscale",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package raylibr with initial version 6.0.7 #rstats https://cran.r-project.org/package=raylibr",
       "url": "https://cran.r-project.org/package=raylibr",
       "github_repo": {},
@@ -426,62 +481,6 @@
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package capre with initial version 0.3.0 #rstats https://cran.r-project.org/package=capre",
       "url": "https://cran.r-project.org/package=capre",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package WRite with initial version 0.4.0 #rstats https://cran.r-project.org/package=WRite",
-      "url": "https://cran.r-project.org/package=WRite",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package vpndetection with initial version 1.0.0 #rstats https://cran.r-project.org/package=vpndetection",
-      "url": "https://cran.r-project.org/package=vpndetection",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package saunadata with initial version 1.0.0 #rstats https://cran.r-project.org/package=saunadata",
-      "url": "https://cran.r-project.org/package=saunadata",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package pedkindraw with initial version 1.0.0 #rstats https://cran.r-project.org/package=pedkindraw",
-      "url": "https://cran.r-project.org/package=pedkindraw",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package internetdata with initial version 1.0.0 #rstats https://cran.r-project.org/package=internetdata",
-      "url": "https://cran.r-project.org/package=internetdata",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package fhirviews with initial version 0.5.1 #rstats https://cran.r-project.org/package=fhirviews",
-      "url": "https://cran.r-project.org/package=fhirviews",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package betascoreBP with initial version 0.1.0 #rstats https://cran.r-project.org/package=betascoreBP",
-      "url": "https://cran.r-project.org/package=betascoreBP",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package rbe with initial version 0.1.0 #rstats https://cran.r-project.org/package=rbe",
-      "url": "https://cran.r-project.org/package=rbe",
       "github_repo": {},
       "source": "bluesky"
     }
