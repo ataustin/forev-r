@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T14:58:05Z",
+  "updated_at": "2026-12-28T18:21:37Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,9 +13,16 @@
   ],
   "posit": [
     {
-      "name": "pointblank",
+      "name": "positron",
       "org": "posit-dev",
-      "description": "Data validation toolkit for assessing and monitoring data quality.",
+      "description": "Positron, a next-generation data science IDE",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "air",
+      "org": "posit-dev",
+      "description": "R formatter and language server",
       "exports": [],
       "source": "github:posit-dev"
     },
@@ -27,53 +34,73 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "great-tables",
+      "name": "setup-air",
       "org": "posit-dev",
-      "description": "Make awesome display tables using Python",
+      "description": "A GitHub Action to set up Air",
       "exports": [],
       "source": "github:posit-dev"
     },
     {
-      "name": "devrel-io",
+      "name": "hephaestus",
+      "org": "posit-dev",
+      "description": "Visualization focused rendering engine",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "publisher",
       "org": "posit-dev",
       "description": "R package",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "r-yaml12",
-      "org": "posit-dev",
-      "description": "Modern YAML 1.2 parser/emitter for R, written in Rust",
-      "exports": [
-        "format_yaml",
-        "parse_yaml",
-        "read_yaml",
-        "write_yaml"
-      ],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "yamark",
-      "org": "posit-dev",
-      "description": "A fast formatter for YAML and Markdown.",
       "exports": [],
       "source": "github:posit-dev"
     }
   ],
   "tidyverse": [
     {
-      "name": "tibble",
+      "name": "multidplyr",
       "org": "tidyverse",
-      "description": "A modern re-imagining of the data frame",
+      "description": "A dplyr backend that partitions a data frame over multiple processes",
       "exports": [
         "%>%",
-        "add_case",
-        "add_column",
-        "add_row",
-        "as.tibble",
-        "as_data_frame",
-        "as_tibble",
-        "as_tibble_col"
+        "cluster_assign",
+        "cluster_assign_each",
+        "cluster_assign_partition",
+        "cluster_call",
+        "cluster_copy",
+        "cluster_library",
+        "cluster_rm"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "ellmer",
+      "org": "tidyverse",
+      "description": "Call LLM APIs from R",
+      "exports": [
+        "AssistantPartialTurn",
+        "AssistantTurn",
+        "Chat",
+        "Content",
+        "ContentCitation",
+        "ContentDocument",
+        "ContentImage",
+        "ContentImageInline"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "ragnar",
+      "org": "tidyverse",
+      "description": "RAG in R",
+      "exports": [
+        "MarkdownDocument",
+        "MarkdownDocumentChunks",
+        "chunks_deoverlap",
+        "embed_azure_openai",
+        "embed_bedrock",
+        "embed_databricks",
+        "embed_google_gemini",
+        "embed_google_vertex"
       ],
       "source": "github:tidyverse"
     },
@@ -110,44 +137,18 @@
       "source": "github:tidyverse"
     },
     {
-      "name": "dtplyr",
+      "name": "tibble",
       "org": "tidyverse",
-      "description": "Data table backend for dplyr",
+      "description": "A modern re-imagining of the data frame",
       "exports": [
-        ".datatable.aware",
-        "lazy_dt"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "ellmer",
-      "org": "tidyverse",
-      "description": "Call LLM APIs from R",
-      "exports": [
-        "AssistantPartialTurn",
-        "AssistantTurn",
-        "Chat",
-        "Content",
-        "ContentCitation",
-        "ContentDocument",
-        "ContentImage",
-        "ContentImageInline"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "haven",
-      "org": "tidyverse",
-      "description": "Read SPSS, Stata and SAS files from R",
-      "exports": [
-        "meta<-",
-        "as_factor",
-        "format_tagged_na",
-        "is.labelled",
-        "is_tagged_na",
-        "labelled",
-        "labelled_spss",
-        "meta"
+        "%>%",
+        "add_case",
+        "add_column",
+        "add_row",
+        "as.tibble",
+        "as_data_frame",
+        "as_tibble",
+        "as_tibble_col"
       ],
       "source": "github:tidyverse"
     }
@@ -247,6 +248,20 @@
   "rweekly": [],
   "bluesky": [
     {
+      "author": "jrosell.bsky.social",
+      "text": "My submission using R tabulate #rstats beats some popular interpreted languages github.com/zupat/relate...",
+      "url": "https://github.com/zupat/related_post_gen",
+      "github_repo": "zupat/related_post_gen",
+      "source": "bluesky"
+    },
+    {
+      "author": "alcyonecraft.bsky.social",
+      "text": "TRIPOD reviewers reject AUROC-only papers. Here is Before vs After on Calibration Curves & Decision Curve Analysis (DCA) in pure Python + pure ggplot2: https://github.com/alcyonecr",
+      "url": "https://github.com/alcyonecraft/clinical-prediction-starter",
+      "github_repo": "alcyonecraft/clinical-prediction-starter",
+      "source": "bluesky"
+    },
+    {
       "author": "alcyonecraft.bsky.social",
       "text": "Stop fighting misaligned PRISMA boxes before submission: deterministic RIS/BibTeX deduplication + JSON-driven 400 dpi PRISMA 2020 & RoB 2 plots: https://github.com/alcyonecraft/pri",
       "url": "https://github.com/alcyonecraft/prisma2020-starter",
@@ -338,20 +353,6 @@
       "source": "bluesky"
     },
     {
-      "author": "scholzmx.bsky.social",
-      "text": "People of ry: 0.17 is out! The R LSP now supports cross-file Go-to-Definition and Find-References, and type errors show where a value got its type, even across files.  Big thanks t",
-      "url": "https://github.com/sims1253/ry/releases/tag/v0.17.0",
-      "github_repo": "sims1253/ry",
-      "source": "bluesky"
-    },
-    {
-      "author": "karaman.is",
-      "text": "This week's #TidyTuesday is about TIME's Person of the Year. Out of 106 names in 100 years, 8 are women. A typographic approach, using {string2path} to stretch the names.  Code: gi",
-      "url": "https://github.com/gkaramanis/tidytuesday/tree/master/2026/2026-week_51",
-      "github_repo": "gkaramanis/tidytuesday",
-      "source": "bluesky"
-    },
-    {
       "author": "aymennasri.bsky.social",
       "text": "How come I just discovered R-universe!  This thing is amazing for search for #rstats material.",
       "url": "https://r-universe.dev",
@@ -376,6 +377,20 @@
       "author": "datazoogang.de",
       "text": "If you develop #rstats 📦 and don't know about  r-universe.dev ,  give it a try, it is really good! For example, r-universe.dev/search/ allows you to identify the #rstats 📦 you cont",
       "url": "https://r-universe.dev",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package ggtypst with initial version 0.2.0 #rstats https://cran.r-project.org/package=ggtypst",
+      "url": "https://cran.r-project.org/package=ggtypst",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package ggumap with initial version 0.1.0 #rstats https://cran.r-project.org/package=ggumap",
+      "url": "https://cran.r-project.org/package=ggumap",
       "github_repo": {},
       "source": "bluesky"
     },
@@ -467,20 +482,6 @@
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package pubsubr with initial version 1.0.4 #rstats https://cran.r-project.org/package=pubsubr",
       "url": "https://cran.r-project.org/package=pubsubr",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package libqe with initial version 0.2.7 #rstats https://cran.r-project.org/package=libqe",
-      "url": "https://cran.r-project.org/package=libqe",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package capre with initial version 0.3.0 #rstats https://cran.r-project.org/package=capre",
-      "url": "https://cran.r-project.org/package=capre",
       "github_repo": {},
       "source": "bluesky"
     }
