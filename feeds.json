@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T18:21:37Z",
+  "updated_at": "2026-12-29T16:06:19Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,49 +13,81 @@
   ],
   "posit": [
     {
-      "name": "positron",
+      "name": "open-source-website",
       "org": "posit-dev",
-      "description": "Positron, a next-generation data science IDE",
+      "description": "Posit Open Source Website",
       "exports": [],
       "source": "github:posit-dev"
     },
     {
-      "name": "air",
-      "org": "posit-dev",
-      "description": "R formatter and language server",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "mcp-console",
-      "org": "posit-dev",
-      "description": "A sandboxed interactive data workbench for agents",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "setup-air",
-      "org": "posit-dev",
-      "description": "A GitHub Action to set up Air",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "hephaestus",
-      "org": "posit-dev",
-      "description": "Visualization focused rendering engine",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "publisher",
+      "name": "raghilda",
       "org": "posit-dev",
       "description": "R package",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "yamark",
+      "org": "posit-dev",
+      "description": "A fast formatter for YAML and Markdown.",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "sas-positron-workshop",
+      "org": "posit-dev",
+      "description": "R package",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "pointblank",
+      "org": "posit-dev",
+      "description": "Data validation toolkit for assessing and monitoring data quality.",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "great-tables",
+      "org": "posit-dev",
+      "description": "Make awesome display tables using Python",
       "exports": [],
       "source": "github:posit-dev"
     }
   ],
   "tidyverse": [
+    {
+      "name": "googledrive",
+      "org": "tidyverse",
+      "description": "Google Drive R API",
+      "exports": [
+        "%>%",
+        "as_dribble",
+        "as_id",
+        "as_shared_drive",
+        "confirm_dribble",
+        "confirm_single_file",
+        "confirm_some_files",
+        "do_paginated_request"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "googlesheets4",
+      "org": "tidyverse",
+      "description": "Google Spreadsheets R API",
+      "exports": [
+        "%>%",
+        "anchored",
+        "as_sheets_id",
+        "cell_cols",
+        "cell_limits",
+        "cell_rows",
+        "gs4_api_key",
+        "gs4_auth"
+      ],
+      "source": "github:tidyverse"
+    },
     {
       "name": "multidplyr",
       "org": "tidyverse",
@@ -101,38 +133,6 @@
         "embed_databricks",
         "embed_google_gemini",
         "embed_google_vertex"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "googledrive",
-      "org": "tidyverse",
-      "description": "Google Drive R API",
-      "exports": [
-        "%>%",
-        "as_dribble",
-        "as_id",
-        "as_shared_drive",
-        "confirm_dribble",
-        "confirm_single_file",
-        "confirm_some_files",
-        "do_paginated_request"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "googlesheets4",
-      "org": "tidyverse",
-      "description": "Google Spreadsheets R API",
-      "exports": [
-        "%>%",
-        "anchored",
-        "as_sheets_id",
-        "cell_cols",
-        "cell_limits",
-        "cell_rows",
-        "gs4_api_key",
-        "gs4_auth"
       ],
       "source": "github:tidyverse"
     },
@@ -248,6 +248,13 @@
   "rweekly": [],
   "bluesky": [
     {
+      "author": "scholzmx.bsky.social",
+      "text": "Well here it is :) Numenomics v0.8.0 is out.  - Numenomics PPL (.num) - Cascade, a two-layer Bayesian posterior sampler  Repo & docs: github.com/Numenomics/n...  Blog post: scholzm",
+      "url": "https://github.com/Numenomics/numenomics",
+      "github_repo": "Numenomics/numenomics",
+      "source": "bluesky"
+    },
+    {
       "author": "jrosell.bsky.social",
       "text": "My submission using R tabulate #rstats beats some popular interpreted languages github.com/zupat/relate...",
       "url": "https://github.com/zupat/related_post_gen",
@@ -346,13 +353,6 @@
       "source": "bluesky"
     },
     {
-      "author": "smachlis.bsky.social",
-      "text": "{LearnTidyMl} is \"an interactive R package with Shiny interface that helps users select appropriate machine learning methods based on their data characteristics. Designed for educa",
-      "url": "https://github.com/jasongeslois/LearnTidyML",
-      "github_repo": "jasongeslois/LearnTidyML",
-      "source": "bluesky"
-    },
-    {
       "author": "aymennasri.bsky.social",
       "text": "How come I just discovered R-universe!  This thing is amazing for search for #rstats material.",
       "url": "https://r-universe.dev",
@@ -377,6 +377,76 @@
       "author": "datazoogang.de",
       "text": "If you develop #rstats 📦 and don't know about  r-universe.dev ,  give it a try, it is really good! For example, r-universe.dev/search/ allows you to identify the #rstats 📦 you cont",
       "url": "https://r-universe.dev",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package idi with initial version 1.0.0 #rstats https://cran.r-project.org/package=idi",
+      "url": "https://cran.r-project.org/package=idi",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package bayesSampleMix with initial version 0.1.0 #rstats https://cran.r-project.org/package=bayesSampleMix",
+      "url": "https://cran.r-project.org/package=bayesSampleMix",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package leveyjennings with initial version 0.1.0 #rstats https://cran.r-project.org/package=leveyjennings",
+      "url": "https://cran.r-project.org/package=leveyjennings",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package hexamap with initial version 1.0.0 #rstats https://cran.r-project.org/package=hexamap",
+      "url": "https://cran.r-project.org/package=hexamap",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package genmeananalysis with initial version 1.0.0 #rstats https://cran.r-project.org/package=genmeananalysis",
+      "url": "https://cran.r-project.org/package=genmeananalysis",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package dsarima with initial version 0.1.0 #rstats https://cran.r-project.org/package=dsarima",
+      "url": "https://cran.r-project.org/package=dsarima",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package blindssd with initial version 0.2.0 #rstats https://cran.r-project.org/package=blindssd",
+      "url": "https://cran.r-project.org/package=blindssd",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package SEMFC with initial version 1.0 #rstats https://cran.r-project.org/package=SEMFC",
+      "url": "https://cran.r-project.org/package=SEMFC",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package MGRIDCOPULA with initial version 0.1.0 #rstats https://cran.r-project.org/package=MGRIDCOPULA",
+      "url": "https://cran.r-project.org/package=MGRIDCOPULA",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package fcv with initial version 0.1.0 #rstats https://cran.r-project.org/package=fcv",
+      "url": "https://cran.r-project.org/package=fcv",
       "github_repo": {},
       "source": "bluesky"
     },
@@ -412,76 +482,6 @@
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package restaurabee with initial version 0.3.0 #rstats https://cran.r-project.org/package=restaurabee",
       "url": "https://cran.r-project.org/package=restaurabee",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package protectBayes with initial version 0.1.0 #rstats https://cran.r-project.org/package=protectBayes",
-      "url": "https://cran.r-project.org/package=protectBayes",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package HMRisk with initial version 1.0.0 #rstats https://cran.r-project.org/package=HMRisk",
-      "url": "https://cran.r-project.org/package=HMRisk",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package CompositionalPDA with initial version 1.0 #rstats https://cran.r-project.org/package=CompositionalPDA",
-      "url": "https://cran.r-project.org/package=CompositionalPDA",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package cibec with initial version 0.3.1 #rstats https://cran.r-project.org/package=cibec",
-      "url": "https://cran.r-project.org/package=cibec",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package dpdscale with initial version 0.1.0 #rstats https://cran.r-project.org/package=dpdscale",
-      "url": "https://cran.r-project.org/package=dpdscale",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package raylibr with initial version 6.0.7 #rstats https://cran.r-project.org/package=raylibr",
-      "url": "https://cran.r-project.org/package=raylibr",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package spatialcluster with initial version 0.3.0 #rstats https://cran.r-project.org/package=spatialcluster",
-      "url": "https://cran.r-project.org/package=spatialcluster",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package bonsaiforest2 with initial version 0.1.0 #rstats https://cran.r-project.org/package=bonsaiforest2",
-      "url": "https://cran.r-project.org/package=bonsaiforest2",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package lunarcast with initial version 0.3.0 #rstats https://cran.r-project.org/package=lunarcast",
-      "url": "https://cran.r-project.org/package=lunarcast",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package pubsubr with initial version 1.0.4 #rstats https://cran.r-project.org/package=pubsubr",
-      "url": "https://cran.r-project.org/package=pubsubr",
       "github_repo": {},
       "source": "bluesky"
     }
