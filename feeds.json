@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T16:06:19Z",
+  "updated_at": "2026-12-30T15:43:47Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,9 +13,23 @@
   ],
   "posit": [
     {
-      "name": "open-source-website",
+      "name": "yamark",
       "org": "posit-dev",
-      "description": "Posit Open Source Website",
+      "description": "A fast formatter for YAML and Markdown.",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "py-yaml12",
+      "org": "posit-dev",
+      "description": "A modern YAML 1.2 parser and emitter for Python, written in Rust",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "positron",
+      "org": "posit-dev",
+      "description": "Positron, a next-generation data science IDE",
       "exports": [],
       "source": "github:posit-dev"
     },
@@ -27,35 +41,53 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "yamark",
+      "name": "mcp-console",
       "org": "posit-dev",
-      "description": "A fast formatter for YAML and Markdown.",
+      "description": "A sandboxed interactive data workbench for agents",
       "exports": [],
       "source": "github:posit-dev"
     },
     {
-      "name": "sas-positron-workshop",
+      "name": "posit-conf",
       "org": "posit-dev",
-      "description": "R package",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "pointblank",
-      "org": "posit-dev",
-      "description": "Data validation toolkit for assessing and monitoring data quality.",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "great-tables",
-      "org": "posit-dev",
-      "description": "Make awesome display tables using Python",
+      "description": "Materials for rstudio::conf",
       "exports": [],
       "source": "github:posit-dev"
     }
   ],
   "tidyverse": [
+    {
+      "name": "ragnar",
+      "org": "tidyverse",
+      "description": "RAG in R",
+      "exports": [
+        "MarkdownDocument",
+        "MarkdownDocumentChunks",
+        "chunks_deoverlap",
+        "embed_azure_openai",
+        "embed_bedrock",
+        "embed_databricks",
+        "embed_google_gemini",
+        "embed_google_vertex"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "multidplyr",
+      "org": "tidyverse",
+      "description": "A dplyr backend that partitions a data frame over multiple processes",
+      "exports": [
+        "%>%",
+        "cluster_assign",
+        "cluster_assign_each",
+        "cluster_assign_partition",
+        "cluster_call",
+        "cluster_copy",
+        "cluster_library",
+        "cluster_rm"
+      ],
+      "source": "github:tidyverse"
+    },
     {
       "name": "googledrive",
       "org": "tidyverse",
@@ -89,22 +121,6 @@
       "source": "github:tidyverse"
     },
     {
-      "name": "multidplyr",
-      "org": "tidyverse",
-      "description": "A dplyr backend that partitions a data frame over multiple processes",
-      "exports": [
-        "%>%",
-        "cluster_assign",
-        "cluster_assign_each",
-        "cluster_assign_partition",
-        "cluster_call",
-        "cluster_copy",
-        "cluster_library",
-        "cluster_rm"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
       "name": "ellmer",
       "org": "tidyverse",
       "description": "Call LLM APIs from R",
@@ -117,22 +133,6 @@
         "ContentDocument",
         "ContentImage",
         "ContentImageInline"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "ragnar",
-      "org": "tidyverse",
-      "description": "RAG in R",
-      "exports": [
-        "MarkdownDocument",
-        "MarkdownDocumentChunks",
-        "chunks_deoverlap",
-        "embed_azure_openai",
-        "embed_bedrock",
-        "embed_databricks",
-        "embed_google_gemini",
-        "embed_google_vertex"
       ],
       "source": "github:tidyverse"
     },
@@ -248,6 +248,27 @@
   "rweekly": [],
   "bluesky": [
     {
+      "author": "deepalikank.in",
+      "text": "2026 #TidyTuesday Roundup 📊📊 Every week was a chance to try a new layout, learn a new dataset, and experiment with different tools and styles.  Code: github.com/deepdk/TidyT...  #D",
+      "url": "https://github.com/deepdk/TidyTuesday/tree/main/2026",
+      "github_repo": "deepdk/TidyTuesday",
+      "source": "bluesky"
+    },
+    {
+      "author": "mozardmohtar.bsky.social",
+      "text": "This #rstats #package #visualizemi let you visualize your #measurement #invariance between groups in #SEM github.com/doomlab/visu... journals.sagepub.com/doi/full/10....",
+      "url": "https://github.com/doomlab/visualizemi",
+      "github_repo": "doomlab/visualizemi",
+      "source": "bluesky"
+    },
+    {
+      "author": "rajodm.bsky.social",
+      "text": "One last chart for this year: #TidyTuesday Data: Open Access Article Processing Charges  Code: github.com/rajodm/TidyT...  #dataviz #rstats #ggplot2",
+      "url": "https://github.com/rajodm/TidyTuesday/tree/main/2026%2Fw52",
+      "github_repo": "rajodm/TidyTuesday",
+      "source": "bluesky"
+    },
+    {
       "author": "scholzmx.bsky.social",
       "text": "Well here it is :) Numenomics v0.8.0 is out.  - Numenomics PPL (.num) - Cascade, a two-layer Bayesian posterior sampler  Repo & docs: github.com/Numenomics/n...  Blog post: scholzm",
       "url": "https://github.com/Numenomics/numenomics",
@@ -332,27 +353,6 @@
       "source": "bluesky"
     },
     {
-      "author": "alcyonecraft.bsky.social",
-      "text": "FDA FAERS (2025Q4-2026Q3): 1,626,375 raw DEMO rows -> 1,513,002 dedup cases -> 138,487 drug-PT pairs (74,426 positive ROR/PRR/IC025 signals). Free MIT signal CLI: https://github.co",
-      "url": "https://github.com/alcyonecraft/faers-signal-starter",
-      "github_repo": "alcyonecraft/faers-signal-starter",
-      "source": "bluesky"
-    },
-    {
-      "author": "alcyonecraft.bsky.social",
-      "text": "Audited 28,760 Phase II-IV trials (2018-2025) from ClinicalTrials.gov API v2: 7,801 terminated/withdrawn. Top stop driver = Funding/Sponsor (2,117) ahead of Accrual (1,98... https:",
-      "url": "https://github.com/alcyonecraft/clinicaltrials-clean-data-starter",
-      "github_repo": "alcyonecraft/clinicaltrials-clean-data-starter",
-      "source": "bluesky"
-    },
-    {
-      "author": "scholzmx.bsky.social",
-      "text": "ry, my R typechecker has crossed the 10k downloads when combining download numbers of github releases and the positron extension.  If you're one of them, I'd love to hear about you",
-      "url": "https://github.com/sims1253/ry",
-      "github_repo": "sims1253/ry",
-      "source": "bluesky"
-    },
-    {
       "author": "aymennasri.bsky.social",
       "text": "How come I just discovered R-universe!  This thing is amazing for search for #rstats material.",
       "url": "https://r-universe.dev",
@@ -382,6 +382,90 @@
     },
     {
       "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package tsengine with initial version 0.1.0 #rstats https://cran.r-project.org/package=tsengine",
+      "url": "https://cran.r-project.org/package=tsengine",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package kyma with initial version 0.1.0 #rstats https://cran.r-project.org/package=kyma",
+      "url": "https://cran.r-project.org/package=kyma",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package hovercraft with initial version 0.1.0 #rstats https://cran.r-project.org/package=hovercraft",
+      "url": "https://cran.r-project.org/package=hovercraft",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package CoxRTL with initial version 0.1.6 #rstats https://cran.r-project.org/package=CoxRTL",
+      "url": "https://cran.r-project.org/package=CoxRTL",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package cpv2017 with initial version 0.1.1 #rstats https://cran.r-project.org/package=cpv2017",
+      "url": "https://cran.r-project.org/package=cpv2017",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package sysPrep with initial version 0.2.1 #rstats https://cran.r-project.org/package=sysPrep",
+      "url": "https://cran.r-project.org/package=sysPrep",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package retrogroup with initial version 0.0.3 #rstats https://cran.r-project.org/package=retrogroup",
+      "url": "https://cran.r-project.org/package=retrogroup",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package nodecode with initial version 0.1.0 #rstats https://cran.r-project.org/package=nodecode",
+      "url": "https://cran.r-project.org/package=nodecode",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package kinryuka with initial version 0.1.0 #rstats https://cran.r-project.org/package=kinryuka",
+      "url": "https://cran.r-project.org/package=kinryuka",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package igamingtools with initial version 0.1.0 #rstats https://cran.r-project.org/package=igamingtools",
+      "url": "https://cran.r-project.org/package=igamingtools",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package adm with initial version 0.5.0 #rstats https://cran.r-project.org/package=adm",
+      "url": "https://cran.r-project.org/package=adm",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package CVFcentroid with initial version 0.1.8 #rstats https://cran.r-project.org/package=CVFcentroid",
+      "url": "https://cran.r-project.org/package=CVFcentroid",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package idi with initial version 1.0.0 #rstats https://cran.r-project.org/package=idi",
       "url": "https://cran.r-project.org/package=idi",
       "github_repo": {},
@@ -398,90 +482,6 @@
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package leveyjennings with initial version 0.1.0 #rstats https://cran.r-project.org/package=leveyjennings",
       "url": "https://cran.r-project.org/package=leveyjennings",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package hexamap with initial version 1.0.0 #rstats https://cran.r-project.org/package=hexamap",
-      "url": "https://cran.r-project.org/package=hexamap",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package genmeananalysis with initial version 1.0.0 #rstats https://cran.r-project.org/package=genmeananalysis",
-      "url": "https://cran.r-project.org/package=genmeananalysis",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package dsarima with initial version 0.1.0 #rstats https://cran.r-project.org/package=dsarima",
-      "url": "https://cran.r-project.org/package=dsarima",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package blindssd with initial version 0.2.0 #rstats https://cran.r-project.org/package=blindssd",
-      "url": "https://cran.r-project.org/package=blindssd",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package SEMFC with initial version 1.0 #rstats https://cran.r-project.org/package=SEMFC",
-      "url": "https://cran.r-project.org/package=SEMFC",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package MGRIDCOPULA with initial version 0.1.0 #rstats https://cran.r-project.org/package=MGRIDCOPULA",
-      "url": "https://cran.r-project.org/package=MGRIDCOPULA",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package fcv with initial version 0.1.0 #rstats https://cran.r-project.org/package=fcv",
-      "url": "https://cran.r-project.org/package=fcv",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package ggtypst with initial version 0.2.0 #rstats https://cran.r-project.org/package=ggtypst",
-      "url": "https://cran.r-project.org/package=ggtypst",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package ggumap with initial version 0.1.0 #rstats https://cran.r-project.org/package=ggumap",
-      "url": "https://cran.r-project.org/package=ggumap",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package topo with initial version 0.1.0 #rstats https://cran.r-project.org/package=topo",
-      "url": "https://cran.r-project.org/package=topo",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package sdvplotR with initial version 0.3.0 #rstats https://cran.r-project.org/package=sdvplotR",
-      "url": "https://cran.r-project.org/package=sdvplotR",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package restaurabee with initial version 0.3.0 #rstats https://cran.r-project.org/package=restaurabee",
-      "url": "https://cran.r-project.org/package=restaurabee",
       "github_repo": {},
       "source": "bluesky"
     }
