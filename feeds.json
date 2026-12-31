@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T15:43:47Z",
+  "updated_at": "2026-12-31T15:53:49Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,20 +13,6 @@
   ],
   "posit": [
     {
-      "name": "yamark",
-      "org": "posit-dev",
-      "description": "A fast formatter for YAML and Markdown.",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "py-yaml12",
-      "org": "posit-dev",
-      "description": "A modern YAML 1.2 parser and emitter for Python, written in Rust",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
       "name": "positron",
       "org": "posit-dev",
       "description": "Positron, a next-generation data science IDE",
@@ -34,58 +20,47 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "raghilda",
+      "name": "open-source-website",
+      "org": "posit-dev",
+      "description": "Posit Open Source Website",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "hephaestus",
+      "org": "posit-dev",
+      "description": "Visualization focused rendering engine",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "great-tables",
+      "org": "posit-dev",
+      "description": "Make awesome display tables using Python",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "graphe",
+      "org": "posit-dev",
+      "description": "Markdown parsing for rendering",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "devrel-io",
       "org": "posit-dev",
       "description": "R package",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "mcp-console",
-      "org": "posit-dev",
-      "description": "A sandboxed interactive data workbench for agents",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "posit-conf",
-      "org": "posit-dev",
-      "description": "Materials for rstudio::conf",
       "exports": [],
       "source": "github:posit-dev"
     }
   ],
   "tidyverse": [
     {
-      "name": "ragnar",
+      "name": "tidyverse.org",
       "org": "tidyverse",
-      "description": "RAG in R",
-      "exports": [
-        "MarkdownDocument",
-        "MarkdownDocumentChunks",
-        "chunks_deoverlap",
-        "embed_azure_openai",
-        "embed_bedrock",
-        "embed_databricks",
-        "embed_google_gemini",
-        "embed_google_vertex"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "multidplyr",
-      "org": "tidyverse",
-      "description": "A dplyr backend that partitions a data frame over multiple processes",
-      "exports": [
-        "%>%",
-        "cluster_assign",
-        "cluster_assign_each",
-        "cluster_assign_partition",
-        "cluster_call",
-        "cluster_copy",
-        "cluster_library",
-        "cluster_rm"
-      ],
+      "description": "Source of tidyverse.org",
+      "exports": [],
       "source": "github:tidyverse"
     },
     {
@@ -121,6 +96,38 @@
       "source": "github:tidyverse"
     },
     {
+      "name": "ragnar",
+      "org": "tidyverse",
+      "description": "RAG in R",
+      "exports": [
+        "MarkdownDocument",
+        "MarkdownDocumentChunks",
+        "chunks_deoverlap",
+        "embed_azure_openai",
+        "embed_bedrock",
+        "embed_databricks",
+        "embed_google_gemini",
+        "embed_google_vertex"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "multidplyr",
+      "org": "tidyverse",
+      "description": "A dplyr backend that partitions a data frame over multiple processes",
+      "exports": [
+        "%>%",
+        "cluster_assign",
+        "cluster_assign_each",
+        "cluster_assign_partition",
+        "cluster_call",
+        "cluster_copy",
+        "cluster_library",
+        "cluster_rm"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
       "name": "ellmer",
       "org": "tidyverse",
       "description": "Call LLM APIs from R",
@@ -133,22 +140,6 @@
         "ContentDocument",
         "ContentImage",
         "ContentImageInline"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
-      "name": "tibble",
-      "org": "tidyverse",
-      "description": "A modern re-imagining of the data frame",
-      "exports": [
-        "%>%",
-        "add_case",
-        "add_column",
-        "add_row",
-        "as.tibble",
-        "as_data_frame",
-        "as_tibble",
-        "as_tibble_col"
       ],
       "source": "github:tidyverse"
     }
