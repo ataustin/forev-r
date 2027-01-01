@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T15:53:49Z",
+  "updated_at": "2027-01-01T16:14:42Z",
   "core": [
     "xgboost",
     "arrow",
@@ -13,27 +13,6 @@
   ],
   "posit": [
     {
-      "name": "positron",
-      "org": "posit-dev",
-      "description": "Positron, a next-generation data science IDE",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "open-source-website",
-      "org": "posit-dev",
-      "description": "Posit Open Source Website",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
-      "name": "hephaestus",
-      "org": "posit-dev",
-      "description": "Visualization focused rendering engine",
-      "exports": [],
-      "source": "github:posit-dev"
-    },
-    {
       "name": "great-tables",
       "org": "posit-dev",
       "description": "Make awesome display tables using Python",
@@ -41,9 +20,9 @@
       "source": "github:posit-dev"
     },
     {
-      "name": "graphe",
+      "name": "publisher",
       "org": "posit-dev",
-      "description": "Markdown parsing for rendering",
+      "description": "R package",
       "exports": [],
       "source": "github:posit-dev"
     },
@@ -53,16 +32,30 @@
       "description": "R package",
       "exports": [],
       "source": "github:posit-dev"
+    },
+    {
+      "name": "images-package-manager",
+      "org": "posit-dev",
+      "description": "Posit Package Manager Container Images",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "positron",
+      "org": "posit-dev",
+      "description": "Positron, a next-generation data science IDE",
+      "exports": [],
+      "source": "github:posit-dev"
+    },
+    {
+      "name": "positron-sas-extension",
+      "org": "posit-dev",
+      "description": "Positron Extension for SAS ",
+      "exports": [],
+      "source": "github:posit-dev"
     }
   ],
   "tidyverse": [
-    {
-      "name": "tidyverse.org",
-      "org": "tidyverse",
-      "description": "Source of tidyverse.org",
-      "exports": [],
-      "source": "github:tidyverse"
-    },
     {
       "name": "googledrive",
       "org": "tidyverse",
@@ -96,22 +89,6 @@
       "source": "github:tidyverse"
     },
     {
-      "name": "ragnar",
-      "org": "tidyverse",
-      "description": "RAG in R",
-      "exports": [
-        "MarkdownDocument",
-        "MarkdownDocumentChunks",
-        "chunks_deoverlap",
-        "embed_azure_openai",
-        "embed_bedrock",
-        "embed_databricks",
-        "embed_google_gemini",
-        "embed_google_vertex"
-      ],
-      "source": "github:tidyverse"
-    },
-    {
       "name": "multidplyr",
       "org": "tidyverse",
       "description": "A dplyr backend that partitions a data frame over multiple processes",
@@ -124,6 +101,29 @@
         "cluster_copy",
         "cluster_library",
         "cluster_rm"
+      ],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "tidyverse.org",
+      "org": "tidyverse",
+      "description": "Source of tidyverse.org",
+      "exports": [],
+      "source": "github:tidyverse"
+    },
+    {
+      "name": "ragnar",
+      "org": "tidyverse",
+      "description": "RAG in R",
+      "exports": [
+        "MarkdownDocument",
+        "MarkdownDocumentChunks",
+        "chunks_deoverlap",
+        "embed_azure_openai",
+        "embed_bedrock",
+        "embed_databricks",
+        "embed_google_gemini",
+        "embed_google_vertex"
       ],
       "source": "github:tidyverse"
     },
@@ -373,6 +373,69 @@
     },
     {
       "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package spatialmcda with initial version 0.1.0 #rstats https://cran.r-project.org/package=spatialmcda",
+      "url": "https://cran.r-project.org/package=spatialmcda",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package raefy with initial version 1.0.3 #rstats https://cran.r-project.org/package=raefy",
+      "url": "https://cran.r-project.org/package=raefy",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package pgplsim with initial version 0.1.0 #rstats https://cran.r-project.org/package=pgplsim",
+      "url": "https://cran.r-project.org/package=pgplsim",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package lpaport with initial version 0.1.0 #rstats https://cran.r-project.org/package=lpaport",
+      "url": "https://cran.r-project.org/package=lpaport",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package catmech with initial version 1.0.2 #rstats https://cran.r-project.org/package=catmech",
+      "url": "https://cran.r-project.org/package=catmech",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package EFMgof with initial version 0.0.2 #rstats https://cran.r-project.org/package=EFMgof",
+      "url": "https://cran.r-project.org/package=EFMgof",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package DelphiR with initial version 0.1.1 #rstats https://cran.r-project.org/package=DelphiR",
+      "url": "https://cran.r-project.org/package=DelphiR",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package rccwbgt with initial version 0.1.0 #rstats https://cran.r-project.org/package=rccwbgt",
+      "url": "https://cran.r-project.org/package=rccwbgt",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
+      "text": "New CRAN package boundarygap with initial version 0.1.0 #rstats https://cran.r-project.org/package=boundarygap",
+      "url": "https://cran.r-project.org/package=boundarygap",
+      "github_repo": {},
+      "source": "bluesky"
+    },
+    {
+      "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package tsengine with initial version 0.1.0 #rstats https://cran.r-project.org/package=tsengine",
       "url": "https://cran.r-project.org/package=tsengine",
       "github_repo": {},
@@ -410,69 +473,6 @@
       "author": "cranberriesfeed.bsky.social",
       "text": "New CRAN package sysPrep with initial version 0.2.1 #rstats https://cran.r-project.org/package=sysPrep",
       "url": "https://cran.r-project.org/package=sysPrep",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package retrogroup with initial version 0.0.3 #rstats https://cran.r-project.org/package=retrogroup",
-      "url": "https://cran.r-project.org/package=retrogroup",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package nodecode with initial version 0.1.0 #rstats https://cran.r-project.org/package=nodecode",
-      "url": "https://cran.r-project.org/package=nodecode",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package kinryuka with initial version 0.1.0 #rstats https://cran.r-project.org/package=kinryuka",
-      "url": "https://cran.r-project.org/package=kinryuka",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package igamingtools with initial version 0.1.0 #rstats https://cran.r-project.org/package=igamingtools",
-      "url": "https://cran.r-project.org/package=igamingtools",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package adm with initial version 0.5.0 #rstats https://cran.r-project.org/package=adm",
-      "url": "https://cran.r-project.org/package=adm",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package CVFcentroid with initial version 0.1.8 #rstats https://cran.r-project.org/package=CVFcentroid",
-      "url": "https://cran.r-project.org/package=CVFcentroid",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package idi with initial version 1.0.0 #rstats https://cran.r-project.org/package=idi",
-      "url": "https://cran.r-project.org/package=idi",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package bayesSampleMix with initial version 0.1.0 #rstats https://cran.r-project.org/package=bayesSampleMix",
-      "url": "https://cran.r-project.org/package=bayesSampleMix",
-      "github_repo": {},
-      "source": "bluesky"
-    },
-    {
-      "author": "cranberriesfeed.bsky.social",
-      "text": "New CRAN package leveyjennings with initial version 0.1.0 #rstats https://cran.r-project.org/package=leveyjennings",
-      "url": "https://cran.r-project.org/package=leveyjennings",
       "github_repo": {},
       "source": "bluesky"
     }
